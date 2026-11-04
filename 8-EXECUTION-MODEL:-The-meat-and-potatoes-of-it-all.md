@@ -1,0 +1,4 @@
+#### 8.0 Main points.
+An instruction begins when the system checks the interrupt channels, and ends with the program counter advancing. An instruction may not modify it's destination register until completion. This ensures partially complete results aren't exposed. Instruction cycle counts are implementation-dependent. Interrupts may only be accepted at the start of an instruction. 
+Ultimately, a step of execution ends when the PC updates (Except HLT and BRK). Be that forwards, backwards, sideways or otherwise. 
+Every instruction MUST be atomic. (N.B: Atomicity does not imply that all effects must be completed in one cycle, only that it can't be interrupted mid-way.)
