@@ -1,4 +1,4 @@
-STJ and CAL can use addressing modes of their own to calculate where to go when it's time to branch. CAL saves the instruction AFTER itself as a full 48-bit extended address.
+STJ and CAL can use addressing modes of their own to calculate where to go when it's time to branch. CAL saves the instruction AFTER itself as a full 64-bit extended address.
 N.B: Bank used is stored in the data bank register.
 
 For every STJ/CAL mode except short pointer, the final address is DataBank:CalculatedBase. Short pointers use the program bank register
