@@ -23,10 +23,10 @@ STJ PC
 ```
 11 -Short pointer - this is the reason why STJ and CAL have four opcodes each.
 Short pointer is a short-range relative-to-the-PC-at-the-current-instruction branch. As such it should take up less space. The range is simply signed 16-bit. And simply select the opcode to use based on the high 2 bits of the register ID
-1A / 1F - 00
-1B / 20 - 01
-1C/ 21 - 10
-1D/ 22 - 11
+- 1A / 1F - 00
+- 1B / 20 - 01
+- 1C/ 21 - 10
+- 1D/ 22 - 11
 In assembly, they all syntax similarly.
 With the offset located in the low 16 bits. Short pointers are the exception to the general machinery, and are constrained to be within the current bank.
 ```asm
