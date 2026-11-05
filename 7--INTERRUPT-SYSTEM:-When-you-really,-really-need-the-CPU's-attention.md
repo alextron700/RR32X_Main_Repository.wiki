@@ -27,3 +27,5 @@ the storage mechanism is whatever you want it to be so long as:
 - Can be written to and read from at arbitrary points in time. 
 - is part of the main CPU's silicon.
 - cannot be accessed like a memory buffer
+
+Note: on IRET: Be sure to clear the interrupt channel you just left, so that any stuck channels don't have us break into an infinite loop. 
