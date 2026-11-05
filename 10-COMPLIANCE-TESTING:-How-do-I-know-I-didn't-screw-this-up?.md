@@ -702,7 +702,7 @@ PC = <code>0x00000100</code></li>
 <ul>
 <li>The call target is calculated from the immediate operand.<br>
 </li>
-<li>The return address saved by <code>CAL</code> is the full 48-bit extended address of the instruction following <code>CAL</code>, including its immediate word.<br>
+<li>The return address saved by <code>CAL</code> is the full 64-bit extended address of the instruction following <code>CAL</code>, including its immediate word.<br>
 </li>
 <li>The saved return address corresponds to <code>PC = 0x102</code> in the current program bank.<br>
 </li>
@@ -722,7 +722,7 @@ PC = <code>0x00000100</code></li>
 <ul>
 <li>The call target is calculated from <code>R01</code>.<br>
 </li>
-<li>The full 48-bit extended return address of the instruction following <code>CAL</code> is saved.<br>
+<li>The full 64-bit extended return address of the instruction following <code>CAL</code> is saved.<br>
 </li>
 <li>The call proceeds to the calculated target.<br>
 </li>
