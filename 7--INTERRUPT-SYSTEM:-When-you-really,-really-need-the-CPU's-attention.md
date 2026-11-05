@@ -29,3 +29,8 @@ the storage mechanism is whatever you want it to be so long as:
 - cannot be accessed like a memory buffer
 
 Note: on IRET: Be sure to clear the interrupt channel you just left, so that any stuck channels don't have us break into an infinite loop. 
+Note: Should an implementation want to mask individual channels, maybe put the mask into memory.
+For instance: 
+M$[0] : Channels 0 - 31
+M$[1] : Channels 32 - 63
+Write to these two to control which channels are masked. 
