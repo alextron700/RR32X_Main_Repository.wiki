@@ -172,7 +172,8 @@ STJ
 ```asm
 STJ Target
 ```
-Calculates and stores a jump target, placing it into the jump register. Uses an alternate encoding template, used for certain calculation schemes
+Calculates and stores a jump target, placing it into the jump register. Uses an alternate encoding template, used for certain calculation schemes.
+Does not, in itself, write to the PC. 
 opcodes 0x1A to 0x1D
 Jxx
 ```asm
@@ -185,7 +186,7 @@ CAL
 ```asm
 CAL Target
 ```
-Stores the current PC (After advancing) (With bank) into the subroutine call mechanism, and sets the PC to the given target. Has the same System as STJ
+Stores the address of the instruction immediately after itself (including bank) into the subroutine call mechanism, and sets the PC to the given target. Has the same forms and system as STJ
 Opcodes 0x1F to 0x22
 RET
 ```asm
