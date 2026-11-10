@@ -73,10 +73,10 @@ STM M$[[R01 + R02]] R03 ; note the extra set of brackets
 ;0x19C10203
 ```
 #### 4.3 ACCESS MODES
-Simply place the access type on the rightmost end, inside the square brackets. Round brackets may be used to visually separate sections.
+Simply place the access type on the rightmost end, inside the square brackets. Round brackets must be used to visually separate sections.
 00 - W32
 ```asm
-LDM R00 M$[R01 W32]; without brackets
+LDM R00 M$[R01 W32]; without brackets (Not Allowed)
 LDM R00 M$[(R01)(W32)]; with brackets. much clearer.
 ;0x18000101
 ```
