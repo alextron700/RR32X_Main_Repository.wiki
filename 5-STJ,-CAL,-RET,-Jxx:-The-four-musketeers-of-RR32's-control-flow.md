@@ -57,6 +57,7 @@ Jxx is our conditional branch instruction
 #### 5.2 Jxx Conditions:
 They overload the second-most significant byte in their encoding
 `MIPFUGEL` - F = Float U = Unsigned G = Greater E = Equal L = Less M = Memory I = Increment P = Pre/Post
+
 The condition system is as follows:
 ```asm
 0000'0000 - NIL - branch never
@@ -103,7 +104,26 @@ The condition system is as follows:
 0001'0000 - JVF X - Jump if valid float (Not NaN) (Unused field ignored)
 0001'0111 - JFN X - Jump if float finite (Not NaN, Not +/- infinity)
 ```
-Additional encodings may be used for future comparisons
+Each conditional primitive has a so-called "home" direction. 
+This is the direction they go in when I = 1, and P = 0. 
+let's use JGT as our example.
+
+JGT's "Home" direction is decrement. Hence:
+0100'0100 - DJGT X, Y ; effectively X-- > Y
+
+if I = 1 and P = 1 you can make the post-modify a pre-modify
+0110'0100 - DJGT.R X, Y; --X > Y
+
+if I = 0 And P = 1, you go the opposite way to the "Home" direction.
+0010'0100 IJGT X, Y; X++ > Y 
+
+Now. This meaning changes if we set the M bit
+Observe: 
+1000'0100 JGT.M M$[X], Y; *X > Y
+1100'0100 DJGT.M M$[X], Y ; (*X)-- > Y
+1010'0100 IJGT.M M$[X], Y ; (*X)++ > Y
+1110'0100 DJGT.RM M$[X], Y ; *(X--) > Y
+
 ```asm
 JLT.FA R01, R02
 ; encoded: 0x1E1A0102
