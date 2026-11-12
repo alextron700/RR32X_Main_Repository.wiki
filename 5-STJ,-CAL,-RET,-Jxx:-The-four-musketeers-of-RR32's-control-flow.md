@@ -93,6 +93,7 @@ The condition system is as follows:
 0100'0101 - DJNE X, Y
 0101'1000 - IJMS X, Y
 0101'1111 - DJMC X, Y
+1111'1111 - DJMC.RM M$[X], Y  (*(X--) & Y ) == 0 
 ; you should be able to figure out the rest
 ;UNCONDITIONAL
 0000'0111 - JMP
