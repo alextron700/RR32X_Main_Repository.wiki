@@ -79,8 +79,15 @@ The condition system is as follows:
 0010'0001 - DJLT X,Y ; X-- < Y
 0110'0001 - IJLT.R X,Y ;++X < Y
 1110'0001 - IJLT.RM M$[X], Y ;(*X)++ < Y
+1010'0001 - DJLT.M X, Y ; (*X)-- < Y
 0100'0010 - IJEQ X, Y 
-0100'0100 - DJGT X, Y
+0100'0100 - DJGT X, Y ; X-- > Y
+0110'0100 - DJGT.R X, Y ; --X > Y
+1100'0100 - DJGT.M M$[X], Y; (*X)-- > Y
+0010'0100 - IJGT X, Y ; X++ > Y
+1010'0100 - IJGT.M M$[X], Y; *(X++) > Y
+1100'0100 - DJGT.M M$[X], Y; *(X--) > Y
+11100'0100 - DJLT.RM M$[X], Y; (*X)-- > Y
 0110'0100 - IJGT X, Y
 0100'0011 - IJLE X, Y
 0100'0101 - DJNE X, Y
