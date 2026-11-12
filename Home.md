@@ -1,6 +1,6 @@
 Welcome to the RR32X_Main_Repository wiki!
-#### RR32X Mk.8.2 - Documentation.
-RR32X Mk.8.2 is a 32-bit CPU designed to be an upgrade over it's predecessor, the RR16X Mk.8.2. As such, it will have both new and returning capabilities. 
+#### RR32X Mk.9- Documentation.
+RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor, the RR16X Mk.8.2. As such, it will have both new and returning capabilities. 
 
 ## Contents:
 #### 0 OVERVIEW, WHAT IS THIS?!:
