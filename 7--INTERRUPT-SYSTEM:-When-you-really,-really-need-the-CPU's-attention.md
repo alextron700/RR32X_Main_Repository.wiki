@@ -34,3 +34,4 @@ For instance:
 M$[0] : Channels 0 - 31
 M$[1] : Channels 32 - 63
 Write to these two to control which channels are masked. 
+Note: if you implement a SYSREQ instruction, simply have it raise an interrupt on a channel. Which one it is, is up to implementation.
