@@ -5,7 +5,7 @@ Full formal name: Revoltech "Redstone" 32-bit Series Extended CPU (Mark 9 Specif
 
 
 
-RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor, the RR16X Mk.8.2. As such, it will have both new and returning capabilities. 
+RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As such, it will have both new and returning capabilities. 
 
 ## Contents:
 #### 0 OVERVIEW, WHAT IS THIS?!:
