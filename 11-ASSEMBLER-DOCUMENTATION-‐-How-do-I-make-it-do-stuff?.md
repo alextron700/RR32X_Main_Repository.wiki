@@ -49,3 +49,13 @@ TABLE["This declares a normal string. One character per word. Simpler to use but
 TABLE[P"This is a packed string. Packs multiple characters into a string. More data efficient but a little more complex to use in code. The assembler will automatically null-terminate both normal and packed strings. Packed strings use up exactly four times less than their normal counterparts. The above is 90 characters. 90 words. This packed string is the same size."] 
 ``` 
 You may not start a line with a string. Strings must be in a table directive. 
+
+11.1 Assembler CLI 
+The assembler features a CLI for the user. Here are the commands and what they do:
+```
+encode_single - use the assembler to validate & encode one instruction
+validate_single - use the assembler to validate one instruction, but do not encode it.
+assemble_file - assemble an entire file
+help - show the list of known commands
+exit_program - terminate the program
+```
