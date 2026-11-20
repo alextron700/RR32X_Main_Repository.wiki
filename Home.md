@@ -8,7 +8,7 @@ Full formal name: Revoltech "Redstone" 32-bit Series Extended CPU (Mark 9 Specif
 RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As such, it will have both new and returning capabilities. 
 
 ## Contents:
-#### 0 OVERVIEW, WHAT IS THIS?!:
+#### 0 OVERVIEW, WHAT IS THIS?!
 - 0.0 Main overview
 - 0.1 Definitions
 - 0.2 "Something's missing!"
@@ -21,7 +21,7 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 #### 2 INSTRUCTION ENCODING: THE NUMBERS, MASON
 - 2.0 Main Encoding
 - 2.1 Mixed-width arithmetic
-#### 3 INSTRUCTION SET: You want me to do what now?:
+#### 3 INSTRUCTION SET: You want me to do what now?
 - 3.0 Basic Opcodes
 - 3.1 Advanced opcodes
 - 3.2 Special-case opcodes
@@ -32,7 +32,7 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 - 3.7 Special case LDM
 - 3.8 Special case STM
 - 3.9 Unallocated Opcodes
-#### 4 LDM, STM: Yes, that combination is legal:
+#### 4 LDM, STM: Yes, that combination is legal
 - 4.0 Overview
 - 4.1 Bank modes
 - 4.2 Base modes
@@ -51,7 +51,7 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 - 7.1 How it works
 - 7.2 Ping!
 - 7.3 Interrupt Data Storage
-#### 8 EXECUTION MODEL: The meat and potatoes of it all:
+#### 8 EXECUTION MODEL: The meat and potatoes of it all
 - 8.0 main points
 #### 9 ABI: Functions exist, you know!
 - 9.0 Overview
