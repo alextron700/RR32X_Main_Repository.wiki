@@ -1,7 +1,7 @@
 
 #### 0.0 Main overview
 Note: RR32, RR32X, and other variations may be used interchangeably. They all refer to the same architecture
-RR32X is a RISC von Neumann general-purpose processor, featuring 32-bit words, as implied by the designation RR32.
+RR32X is a RISC/CISC Hybrid von Neumann general-purpose processor, featuring 32-bit words, as implied by the designation RR32.
 it's primary principles are based around making it easy for the programmer to use, while still being capable of serious workloads. 
 #### 0.1 Definitions
 for the purposes of this architecture, here are the important definitions:
