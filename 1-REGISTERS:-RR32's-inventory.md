@@ -1,5 +1,5 @@
 #### 1.0 GENERAL PURPOSE REGISTERS: 
-there are sixty-four general purpose registers, each 32 bits. Any register may be any operand of any instruction, without any exceptions. 
+there are sixty-four general purpose registers, each 32 bits. Any register may be any operand of any instruction, anywhere, without any exceptions. 
 These are identified solely by a zero-based register ID, and always three characters. By 
 R00 to R3F
 There are zero implicit roles among these sixty-four registers. By convention, please use hexadecimal identifiers
@@ -10,7 +10,7 @@ There are zero implicit roles among these sixty-four registers. By convention, p
 - EAM - the extended addressing module, this is the collective designation of bank registers, serving as the upper bits of an extended address: 
 - Data Bank Register: Bank register for general pointer work, implicitly combined with pointers to form an extended pointer
 - Code Bank Register: Bank register for the program counter. Automatically combined with PC at instruction fetch to form an extended pointer. Will automatically increment if PC overflows. 32 bits. 
- 
+ Note that these two can refer to the same memory. 
 - Carry - Represents the carry of certain operations - only a handful of operations use this. 
 - Interrupt Vector Registers: Represents the address execution goes to should an interrupt occur. There are 64 total registers, selected using an instruction, which will be detailed later.
 - Multiply and divide registers: Holds secondary results from multiply and divide operations. (for multiply, the high bits of the product, and for divide, the remainder)
