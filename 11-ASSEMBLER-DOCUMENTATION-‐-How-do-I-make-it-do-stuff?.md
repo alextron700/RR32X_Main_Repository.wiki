@@ -1,4 +1,4 @@
-11.0 - assembler features
+#### 11.0 - assembler features
 
 The assembler (in this repository) is built with a few features designed for programmer ease of life.
 
@@ -50,7 +50,10 @@ TABLE[P"This is a packed string. Packs multiple characters into a string. More d
 ``` 
 You may not start a line with a string. Strings must be in a table directive. 
 
-11.1 Assembler CLI 
+#### 11.1 Assembler CLI 
+
+
+
 The assembler features a CLI for the user. Here are the commands and what they do:
 ```
 encode_single - use the assembler to validate & encode one instruction
