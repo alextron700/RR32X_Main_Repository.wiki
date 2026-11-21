@@ -29,7 +29,7 @@ You may freely mix widths in instructions. To facilitate this, a lot of instruct
 The rules are as simple as:
 - Narrow -> Wide (Signed): Sign Extend
 - Narrow -> Wide (Unsigned): Zero Extend
-Wide -> Narrow (irrespective of sign): Truncate
+- Wide -> Narrow (irrespective of sign): Truncate
 Registers must be explicitly tagged with their width unless you intend to use W32, in which case you may, but are not required to, omit. Simply postpend the width.
 ```asm
 R00(W08) ; <- Like this
