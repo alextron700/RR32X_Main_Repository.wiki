@@ -29,6 +29,17 @@ ADD R00, R01, R02 ; you can also have them on the same line as an instruction
 ADD R00, ;but this is illegal , R01,  R02 ; comments may not go mid-instruction. 
 ```
 
+Immediate notation:
+Assembler supports three notations of immediates: Decimal, Hex, and float, which can be used interchangeably. 
+```asm
+ADD R00, 1234, 0x1234 ; using a hex immediate and a decimal immediate in the same instruction. Perfectly legal.
+ADD R00, R01, 1234 ; decimal immediate, allowed range: Signed int32 -2,147,483,648 to +2,147,483,647. Signed.
+ADD R00, R01, -97  ; demonstrating negative decimal immediate
+ADD R00, R01, 0xABCD ; hexadecimal immediates, note the 0x prefix. Range: 0x00000000 to 0xFFFFFFFF
+ADD R00, 1'234, 0xAB'CDEF ; Optionally, you can use an apostrophe (') to separate groups of digits. 
+; note that you can omit leading zeroes. 
+FPU.ADD R00, R01, 319.12 ; and of course, float immediates. Just beware that we currently support single-precision only.
+```
 
 TABLE directive:
 ```asm
