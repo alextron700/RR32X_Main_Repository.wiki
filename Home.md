@@ -1,7 +1,7 @@
 Welcome to the RR32X_Main_Repository wiki!
-#### RR32X Mk.9- Documentation.
+#### RR32X Mk.9.1- Documentation.
 
-Full formal name: Revoltech "Redstone" 32-bit Series Extended CPU (Mark 9 Specification) 
+Full formal name: Revoltech "Redstone" 32-bit Series Extended CPU (Mark 9.1 Specification) 
 
 
 
