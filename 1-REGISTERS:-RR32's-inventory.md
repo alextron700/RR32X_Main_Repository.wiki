@@ -1,5 +1,5 @@
 #### 1.0 GENERAL PURPOSE REGISTERS: 
-there are sixty-four general purpose registers, each 32 bits. Any register may be any operand of any instruction, anywhere, without any exceptions. 
+there are sixty-four general purpose registers, each 32 bits. Any register may be any operand of any instruction, anywhere, with only one exception (Exception only applicable in 4 instructions). 
 These are identified solely by a zero-based register ID, and always three characters. By 
 R00 to R3F
 There are zero implicit roles among these sixty-four registers. By convention, please use hexadecimal identifiers
