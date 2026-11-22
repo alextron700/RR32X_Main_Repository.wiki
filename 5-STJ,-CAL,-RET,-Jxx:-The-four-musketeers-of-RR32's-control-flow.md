@@ -126,5 +126,5 @@ Observe:
 
 ```asm
 JLT.FA R01, R02
-; encoded: 0x1E1A0102
+; encoded: 0x1E190102
 ```
