@@ -88,7 +88,6 @@ The condition system is as follows:
 0010'0100 - IJGT X, Y ; X++ > Y
 1010'0100 - IJGT.M M$[X], Y; *(X++) > Y
 1110'0100 - DJGT.RM M$[X], Y; (*X)-- > Y
-0110'0100 - IJGT X, Y
 0100'0011 - IJLE X, Y
 0100'0101 - DJNE X, Y
 0101'1000 - IJMS X, Y
