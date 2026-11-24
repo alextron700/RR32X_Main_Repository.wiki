@@ -412,11 +412,4 @@ BYTESEL X
 ```
 Changes the byte in a word (W08) refers to. By default, W08 is the least significant, at index 0. X is mod 4. Sets the byte selector register
 Opcode: 0x3F
-#### 3.7 SPECIAL CASE LDM
-Opcodes 0x40 to 0x7F
-#### 3.8 SPECIAL CASE STM 
-Opcodes 0x80 to 0xBF
-#### 3.9 Unallocated Opcodes
-==Opcodes 0xC0 to 0xFF - Implementations may use these freely==
-These codes are not assigned any function whatsoever. These resolve to NOP unless otherwise allocated. Instruction length assumes the template detailed in section 2.0.
-Reccomended: Add a SYSREQ system - for requesting interrupt services.
+
