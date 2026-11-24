@@ -29,9 +29,7 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 - 3.4 DMA Mk.2 Opcodes
 - 3.5 Vector Unit Mk.3 Opcodes
 - 3.6 Important Extras
-- 3.7 Special case LDM
-- 3.8 Special case STM
-- 3.9 Unallocated Opcodes
+- 3.7 Unallocated opcodes
 #### 4 LDM, STM: Yes, that combination is legal
 - 4.0 Overview
 - 4.1 Bank modes
