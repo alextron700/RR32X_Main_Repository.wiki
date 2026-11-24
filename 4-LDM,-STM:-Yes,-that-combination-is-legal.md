@@ -46,6 +46,8 @@ For STJ and CAL, ignore the D field.
 
 To encode the mode, we treat the M bits as one four-bit fiweld 
 #### 4.2 SYSTEM A - INTEL-STYLE
+RECOMMENDED USE: POINTER TRAVERSAL
+System A is recommended for finding data by relationships, such as linked structures, virtual dispatch tables, iterators, trees, lists
 System A consists of a single formula, here we chop parts we don't need out, like how intel's base + index * scale + displacement system.
 Under this system, if the index is omitted, simply have the base and index field be the same.
 Because of this, it is illegal to have the base and index register be the same, With one exception. 
@@ -175,41 +177,222 @@ CAL M$[[R01] + 1234] ; 0x1F004141 000004D2
 ```
 M = 6
 
-12 [B += I] + D
+12 [B += I]
 ```asm
-LDM R00, M$[[R01 += R02] + 1234] ;0x180041C2 000004D2 
-STJ M$[[R01 += R02] + 1234] ; 0x1A0041C2 000004D2 
-STM M$[[R01 += R02] + 1234], R00 ; 0x19004182 000004D2
-CAL M$[[R01 += R02] + 1234] ; 0x19004182 000004D2
+LDM R00, M$[[R01 += R02]] ;0x18004182
+STJ M$[[R01 += R02]] ; 0x1A004182 
+STM M$[[R01 += R02]], R00 ; 0x19004182
+CAL M$[[R01 += R02]] ; 0x19004182 
 ```
 M = 6
 
-13 [B] += D
+13 [B += I] + D
 ```asm
-LDM R00, M$[[R01] += 1234] ;0x180041C1 000004D2 
-STJ M$[[R01] += 1234] ; 0x1A0041C1 000004D2 
-STM M$[[R01] += 1234], R00 ; 0x190041C1 000004D2
-CAL M$[[R01] += 1234] ; 0x190041C1 000004D2
+LDM R00, M$[[R01 += R02] + 1234] ;0x18004182 000004D2 
+STJ M$[[R01 += R02] + 1234] ; 0x1A004182 000004D2 
+STM M$[[R01 += R02] + 1234], R00 ; 0x19004182 000004D2
+CAL M$[[R01 += R02] + 1234] ; 0x19004182 000004D2
 ```
 M =7 
-
-14 [B += D] 
+14 [B] += D 
 ```asm
-LDM R00, M$[[R01 += 1234]] ; 0x180041C1 000004D2
-STJ M$[[R01 += 1234]]; 0x1A0041C1 00004D2
-STM M$[[R01 += 1234]], R00 ; 0x190041C1 00004D2
-CAL M$[[R01 += 1234]] ; 0x1F0041C1 000004D2
+LDM R00, M$[[R01] += 1234] ; 0x180041C1 000004D2
+STJ M$[[R01] += 1234]; 0x1A0041C1 00004D2
+STM M$[[R01] += 1234], R00 ; 0x190041C1 00004D2
+CAL M$[[R01] += 1234] ; 0x1F0041C1 000004D2
 ```
-M = 3
+M = 7
 
-15 B += I + D
+15 [B]+=I
 ```asm 
-LDM R00, M$[R01 += R02 + 1234] ; 0x180001C2 000004D2
-STJ M$[R01 += R02 + 1234]; 0x1A0001C2 00004D2
-STM M$[R01 += R02 + 1234], R00 ; 0x190001C2 00004D2
-CAL M$[R01 += R02 + 1234] ; 0x1F0001C2 000004D2
+LDM R00, M$[[R01] += R02] ; 0x180041C2
+STJ M$[[R01]  += R02]; 0x1A0041C2 00004D2
+STM M$[[R01] += R02], R00 ; 0x190041C1 00004D2
+CAL M$[[R01]+= R02] ; 0x1F0041C2 000004D2
 ```
-#### 4.3 ACCESS MODES
+
+M = 8
+
+16 P + B
+```asm
+LDM R00, M$[PC + R01] ; 0x18008101
+STJ M$[PC + R01] ;0x1A008101
+STM M$[PC + R01], R00 ;0x19008101
+CAL M$[PC + R01] ;0x1F0008101
+```
+
+M = 8
+
+17 P + B + I
+```asm
+LDM R00, M$[PC + R01 + R02] ; 0x18008102
+STJ M$[PC + R01 + R02] ; 0x1A008102
+STM M$[PC + R01 + R02], R00 ; 0x19008102
+CAL M$[PC + R01 + R02] ; 1F0008102
+```
+M = 9
+
+18 P + B + I + D
+```asm
+LDM R00, M$[PC + R01 + R02 + 1234] ; 0x18008142 000004D2
+STJ M$[PC + R01 + R02 + 1234] ; 0x1A008142 000004D2
+STM M$[PC + R01 + R02 + 1234], R00 ; 0x19008142 000004D2
+CAL M$[PC + R01 + R02 + 1234] ; 1F008142 000004D2
+```
+M = 9
+
+19 P + B + D
+```asm
+LDM R00, M$[PC + R01 + 1234] ; 0x18008141 000004D2
+STJ M$[PC + R01 + 1234] ; 0x1A008141 000004D2
+STM M$[PC + R01 + 1234], R00 ;0x19008141 000004D2
+CAL M$[PC + R01 + 1234] ; 0x1F008141 000004D2
+```
+
+M = A
+
+20 P + B += I 
+```asm
+LDM R00, M$[PC + R01 += R02] ; 0x18008182
+STJ M$[PC + R01 += R02] ;0x1A008182
+STM M$[PC + R01 += R02], R00 ; 0x19008182
+CAL M$[PC + R01 += R02] ; 0x1F008182
+```
+M = A
+
+21 P += B
+```asm
+LDM R00, M$[PC += R01] ; 0x19008181
+STJ M$[PC += R01]
+STM M$[PC += R01], R00
+CAL M$[PC += R01] 
+```
+M = B 
+
+22 P + B += I + D
+```asm 
+LDM R00, M$[PC + R01 += R02 + 1234] ; 0x190081C2 000004D2
+STJ M$[PC + R01 += R02 + 1234]
+STM M$[PC + R01 += R02 + 1234], R00
+CAL M$[PC + R01 += R02 + 1234]
+```
+M = B
+
+23 P + B += D 
+```asm
+LDM R00, M$[PC + R01 += 1234]
+STJ M$[PC + R01 += 1234]
+STM M$[PC + R01 += 1234], R00
+CAL M$[PC + R01 += 1234]
+```
+M = C 
+
+24 P + [B]
+```asm
+LDM R00, M$[PC + [R01]]
+STJ M$[PC + [R01]]
+STM M$[PC + [R01]], R00
+CAL M$[PC + [R01]]
+```
+M = C
+
+25 P + [B + I]
+```asm
+LDM R00, M$[PC + [R01 + R02]]
+STJ M$[PC + [R01 + R02]]
+STM M$[PC + [R01 + R02]], R00
+CAL M$[PC + [R01 + R02]]
+```
+M = D
+
+26 P + [B + I] + D
+```asm
+LDM R00, M$[PC + [R01 + R02] + 1234]
+STJ M$[PC + [R01 + R02] + 1234]
+STM M$[PC + [R01 + R02] + 1234], R00
+CAL M$[PC + [R01 + R02] + 1234]
+```
+
+M = D
+
+27 P + [B] + D
+```asm
+LDM R00, M$[PC + [R01] + 1234]
+STJ M$[PC + [R01] + 1234]
+STM M$[PC + [R01] + 1234], R00
+CAL M$[PC + [R01] + 1234]
+```
+M = E
+
+28 P + [B += I]
+```asm 
+LDM R00, M$[PC + [R01 += R02]]
+STJ M$[PC + [R01 += R02]]
+STM M$[PC + [R01 += R02]], R00
+CAL M$[PC + [R01 += R02]]
+``` 
+M = E
+
+29 P += [B]
+```asm
+LDM R00, M$[PC += [R01]]
+STJ M$[PC += [R01]]
+STM M$[PC += [R01]], R00
+CAL M$[PC += [R01]] 
+``
+
+M = F
+
+30 P + [B += I] + D
+```asm
+LDM R00, M$[PC + [R01 += R02] + 1234]
+STJ M$[PC + [R01 += R02] + 1234]
+STM M$[PC + [R01 += R02] + 1234], R00
+CAL M$[PC + [R01 += R02] + 1234]
+```
+
+M = F
+31 P + [B += D]
+```asm
+LDM R00, M$[PC + [R01 += 1234]]
+STJ M$[PC + [R01 += 1234]]
+STM M$[PC + [R01 += 1234]], R00
+CAL  M$[PC + [R01 += R02]]
+```
+#### 4.3 SYSTEM B - The crazy stuff
+RECOMMENDED USE: LOOKUPS 
+System B is recommended for finding data in lookups like jump tables, lookup tables, relocation tables, arrays, dispatch tables
+This system has 16 calculations to pick from. Under this system, duplicates are allowed with operands. 
+
+M bits
+```
+  ---> LOW 2 bits
+|
+|/
+HIGH 2 bits
+```
+|X| 0 Register|1 Immediate|2 PC|3 width-specified|
+|-|--------|---------|--|---------------|
+|0 X|  Reg | imm  | PC  | (Reg + Reg)(W32)|
+|1 X + Register|  Reg + Reg | Imm + Reg | PC + Reg | (Reg + Reg)(H16) |
+|2 [X + Register| [Reg + Reg] | [Imm + Reg] | [PC + Reg] | (Reg + Reg)(L16)|
+|3 [X] + Register| [Reg] + Reg | [Imm] + Reg | [PC] + Reg |(Reg + Reg) (W08)|
+
+
+Examples
+```asm
+; R01 = opcode
+LDM R02, M$[[PC] + R01]
+STJ M$[PC + R02]
+JMP
+;Equivalent: goto jumpTable[opcode]
+CAL N$[[PC] + R01] ; functionTable[index]();
+LDM R00, M$[(R01 + R02)(W08)] ; value = bytes[index];
+LDM R00, M$[[0x1000] + R01] ;value = table[index];
+LDM R00, M$[[PC + R01]]; target = *(relocationBase + offset)
+
+```
+
 #### 4.4 EXTRA MODES
 
 
