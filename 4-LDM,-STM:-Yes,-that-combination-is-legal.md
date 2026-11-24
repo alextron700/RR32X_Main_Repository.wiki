@@ -18,11 +18,11 @@ EAM.SET R00 ; register bank mode
 ```
 The Bounceback mode is the only case in the entire ISA where orthogonality doesn't work. Nowhere else are you restricted to a single register (R00). 
 Bounceback takes R00, using it as a bank number 
-
+**For load and store, the bank register is the Data EAM. For STJ and CAL, it's the code bank**
 ```asm
-LDM R00 M$[BB(R00):(R01)]; 0x18000101, note the colon between BB(R3F) and (R01). That seperates a bank mode from the base mode. 
-LDM R00 M$[BB(R00):(R01)]; 0x18000101
-STM M$[BB(R00):(R01)] R00; 0x18010100
+LDM R00 M$[BB(R00):(R01 + R02)(W32)]; 0x18000101, note the colon between BB(R00) and (R01). That separates a bank mode from the base mode. 
+LDM R00 M$[BB(R00):(R01 + R02)(W32)]; 0x18000101
+STM M$[BB(R00):(R01 + R02)(W32)] R00; 0x18010100
 LDM R00 M$[R01] ;a nothing-fancy address mode for comparison
 ```
 N.B: Bounceback will still restore bank, even if the access itself fails for some reason.
@@ -44,10 +44,10 @@ I: Index
 ```
 For STJ and CAL, ignore the D field.
 
-To encode the mode, we treat the M bits as one four-bit fiweld 
+To encode the mode, we treat the M bits as one four-bit field 
 #### 4.2 SYSTEM A - INTEL-STYLE
-RECOMMENDED USE: POINTER TRAVERSAL
-System A is recommended for finding data by relationships, such as linked structures, virtual dispatch tables, iterators, trees, lists
+**RECOMMENDED USE: POINTER TRAVERSAL**
+**System A is recommended for finding data by relationships, such as linked structures, virtual dispatch tables, iterators, trees, lists**
 System A consists of a single formula, here we chop parts we don't need out, like how intel's base + index * scale + displacement system.
 Under this system, if the index is omitted, simply have the base and index field be the same.
 Because of this, it is illegal to have the base and index register be the same, With one exception. 
@@ -360,8 +360,8 @@ STM M$[PC + [R01 += 1234]], R00
 CAL  M$[PC + [R01 += R02]]
 ```
 #### 4.3 SYSTEM B - The crazy stuff
-RECOMMENDED USE: LOOKUPS 
-System B is recommended for finding data in lookups like jump tables, lookup tables, relocation tables, arrays, dispatch tables
+**RECOMMENDED USE: LOOKUPS **
+**System B is recommended for finding data in lookups like jump tables, lookup tables, relocation tables, arrays, dispatch tables**
 This system has 16 calculations to pick from. Under this system, duplicates are allowed with operands. 
 
 M bits
@@ -375,7 +375,7 @@ HIGH 2 bits
 |-|--------|---------|--|---------------|
 |0 X|  Reg | imm  | PC  | (Reg + Reg)(W32)|
 |1 X + Register|  Reg + Reg | Imm + Reg | PC + Reg | (Reg + Reg)(H16) |
-|2 [X + Register| [Reg + Reg] | [Imm + Reg] | [PC + Reg] | (Reg + Reg)(L16)|
+|2 [X + Register]| [Reg + Reg] | [Imm + Reg] | [PC + Reg] | (Reg + Reg)(L16)|
 |3 [X] + Register| [Reg] + Reg | [Imm] + Reg | [PC] + Reg |(Reg + Reg) (W08)|
 
 
