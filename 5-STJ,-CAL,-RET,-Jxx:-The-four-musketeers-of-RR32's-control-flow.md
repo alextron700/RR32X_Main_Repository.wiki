@@ -8,6 +8,7 @@ They overload the second-most significant byte in their encoding
 `MIPFUGEL` - F = Float U = Unsigned G = Greater E = Equal L = Less M = Memory I = Increment P = Pre/Post
 
 The condition system is as follows:
+N.B: The encoding replaces the SECOND byte from the most significant. 
 ```asm
 0000'0000 - NIL - branch never
 ; MAIN COMPARISONS
