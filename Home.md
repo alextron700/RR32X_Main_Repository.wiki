@@ -38,9 +38,7 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 - 4.4 Extra modes
 - 4.5 Memory Ordering and Visibility
 #### 5 STJ, CAL, RET, Jxx: The four musketeers of RR32's control flow
-- 5.0 BASE MODES
-- 5.1 OFFSET MODES
-- 5.2 Jxx conditions
+- 5.0 Jxx conditions
 #### 6 DMA Mk.2 AND VU Mk.3: Medic, delete this workload
 - 6.0 DMA Mk.2
 - 6.1 VU Mk.3 (AKA Vector unit Mk.3)
