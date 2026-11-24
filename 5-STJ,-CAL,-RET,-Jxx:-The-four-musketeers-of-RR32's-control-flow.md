@@ -1,8 +1,7 @@
 STJ and CAL can use addressing modes of their own to calculate where to go when it's time to branch. CAL saves the instruction AFTER itself as a full 64-bit extended address.
 N.B: Bank used is stored in the data bank register.
 
-For every STJ/CAL mode except short pointer, the final address is DataBank:CalculatedBase. Short pointers use the program bank register
-The system is as follows:
+
 #### 5.0 BASE MODES:
 00 - Register
 ```asm
@@ -53,7 +52,7 @@ STJ M$[[R00] + R01]
 CAL M$[[R00 + R01]]
 0x1F300100
 ```
-Jxx is our conditional branch instruction
+Jxx is the conditional branch instruction
 #### 5.2 Jxx Conditions:
 They overload the second-most significant byte in their encoding
 `MIPFUGEL` - F = Float U = Unsigned G = Greater E = Equal L = Less M = Memory I = Increment P = Pre/Post
