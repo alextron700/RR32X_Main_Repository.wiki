@@ -1,59 +1,9 @@
-STJ and CAL can use addressing modes of their own to calculate where to go when it's time to branch. CAL saves the instruction AFTER itself as a full 64-bit extended address.
-N.B: Bank used is stored in the data bank register.
+STJ Calculates and stores a jump target in the jump register
+CAL is a subroutine call, pushing return addresses into the stack mechanisms.
+Unlike previous revisions, CAL, STJ, LDM, STM all now have one unified addressing scheme, detailed in the previous section. 
 
-
-#### 5.0 BASE MODES:
-00 - Register
-```asm
-STJ R01
-;0x1A010000
-CAL R01
-;0x1F010000
-```
-01 - Immediate
-```asm
-STJ 0x12345678
-0x1A400000 12345678
-```
-10 - PC
-```asm
-STJ PC
-0x1A800000
-```
-11 -Short pointer - this is the reason why STJ and CAL have four opcodes each.
-Short pointer is a short-range relative-to-the-PC-at-the-current-instruction branch. As such it should take up less space. The range is simply signed 16-bit. And simply select the opcode to use based on the high 2 bits of the register ID
-- 1A / 1F - 00
-- 1B / 20 - 01
-- 1C/ 21 - 10
-- 1D/ 22 - 11
-In assembly, they all syntax similarly.
-With the offset located in the low 16 bits. Short pointers are the exception to the general machinery, and are constrained to be within the current bank.
-```asm
-STJ [[PC-1+R3F]]
-0x1DFFFFFF
-
-STJ PC+19 ; how to write short-pointer
-CAL PC-12
-```
-#### 5.1 OFFSET MODES:
-00 - None
-01 - Pointer, Indexed
-```asm
-CAL M$[R00 + R01]
-0x1F100100
-```
-10 - Indirect Indexed
-```asm
-STJ M$[[R00] + R01]
-0x1F200100
-```
-11 -Indexed Indirect
-```asm
-CAL M$[[R00 + R01]]
-0x1F300100
-```
 Jxx is the conditional branch instruction
-#### 5.2 Jxx Conditions:
+#### 5.0 Jxx Conditions:
 They overload the second-most significant byte in their encoding
 `MIPFUGEL` - F = Float U = Unsigned G = Greater E = Equal L = Less M = Memory I = Increment P = Pre/Post
 
