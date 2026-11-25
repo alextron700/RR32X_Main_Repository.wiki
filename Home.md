@@ -32,11 +32,10 @@ RR32X Mk.9 is a 32-bit CPU designed to be an upgrade over it's predecessor. As s
 - 3.7 Unallocated opcodes
 #### 4 LDM, STM: Yes, that combination is legal
 - 4.0 Overview
-- 4.1 Bank modes
-- 4.2 Base modes
+- 4.1 SYSTEM A - Intel-style
+- 4.2 SYSTEM B - Crazy shit
 - 4.3 Access modes
-- 4.4 Extra modes
-- 4.5 Memory Ordering and Visibility
+- 4.4 Memory Ordering and Visibility
 #### 5 STJ, CAL, RET, Jxx: The four musketeers of RR32's control flow
 - 5.0 Jxx conditions
 #### 6 DMA Mk.2 AND VU Mk.3: Medic, delete this workload
