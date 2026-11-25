@@ -48,9 +48,22 @@ To encode the mode, we treat the M bits as one four-bit field
 #### 4.2 SYSTEM A - INTEL-STYLE
 **RECOMMENDED USE: POINTER TRAVERSAL**
 **System A is recommended for finding data by relationships, such as linked structures, virtual dispatch tables, iterators, trees, lists**
+
+
 System A consists of a single formula, here we chop parts we don't need out, like how intel's base + index * scale + displacement system.
 Under this system, if the index is omitted, simply have the base and index field be the same.
 Because of this, it is illegal to have the base and index register be the same, With one exception.
+
+
+The += operator is a side effect operator. You can have at most one of them per expression. If it is present, the value immediately to the right of it to the value immediately to it's left, storing the result in the left-hand operand.
+FOR EXAMPLE:
+```asm
+LDM R00, M$[PC + R01 += R02]
+; R01 = R01 + R02
+; EA = PC + R01;
+```
+
+
 Unlike intel, our address calculation is not base + index * scale + displacement. Instead it is (Using C-style notation):
 ```
 EA = PC + *(Base += Index) + Displacement
@@ -77,6 +90,7 @@ STM M$[R01], R00 ;0x1D000101
 CAL R01 ; 0x20000101
 ```
 M = 0
+
 1: B + I
 ```asm
 LDM R03, M$[R01 + R02] ; 0x1C030102
