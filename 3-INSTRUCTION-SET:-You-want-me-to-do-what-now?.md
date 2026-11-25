@@ -208,14 +208,14 @@ Opcode 0x1B
 
 LDM 
 ```asm
-LDM D M$[Address]
+LDM D, M$[Address]
 ```
 Loads a calculated Address into D.  This may be worth it's own section. Has a special-case encoding for certain addressing modes. Uses an alternate encoding system for it's addressing modes
 opcode 0x1C
 
 STM
 ```asm
-STM M$[Address] Y
+STM M$[Address], Y
 ```
 Stores the given value at the given address. This also has a special case encoding for certain addressing modes. Also uses the same encoding system
 opcode 0x1D
@@ -275,14 +275,14 @@ Opcode 0x24
 
 SUB
 ```asm
-FPU.SUB D,X,Y 
+FPU.SUB D, X, Y 
 ```
 Floating point subtraction
 Opcode 0x25
 
 MUL
 ```asm
-FPU.MUL D,X,Y
+FPU.MUL D, X, Y
 ```
 Opcode 0x26
 
@@ -430,14 +430,14 @@ Opcode 0x39
 
 IVR.GETBANK
 ```asm
-IVR.GETBANK D,X
+IVR.GETBANK D, X
 ```
 Returns the bank of the Xth interrupt channel into D
 Opcode 0x3A
 
 BRK
 ```asm
-BRK (Jxx X, Y)
+BRK Jxx X, Y
 ```
 Sets a breakpoint. Stops execution until an interrupt is asserted. The part in brackets is optional, and uses normal Jxx syntax. The part in brackets is useful if you need a conditional breakpoint. Will not activate if the condition is false. Will advance after interrupt is resolved. 
 Opcode 0x3B
