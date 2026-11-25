@@ -96,7 +96,7 @@ M = 0
 LDM R03, M$[R01 + R02] ; 0x1C030102
 STJ M$[R01 + R02] ; 0x1E000102
 STM M$[R01 + R02], R00 ; 0x1D000102
-CAL M$[R01 + R02] ; 0x
+CAL M$[R01 + R02] ; 0x20000102
 ```
 M = 1
 
@@ -373,7 +373,7 @@ STJ M$[PC + M$[R01 += 1234]]
 STM M$[PC + M$[R01 += 1234]], R00
 CAL M$[PC + M$[R01 += R02]]
 ```
-#### 4.3 SYSTEM B - The crazy stuff
+#### 4.3 SYSTEM B - Crazy shit
 **RECOMMENDED USE: LOOKUPS **
 **System B is recommended for finding data in lookups like jump tables, lookup tables, relocation tables, arrays, dispatch tables**
 This system has 16 calculations to pick from. Under this system, duplicates are allowed with operands.
