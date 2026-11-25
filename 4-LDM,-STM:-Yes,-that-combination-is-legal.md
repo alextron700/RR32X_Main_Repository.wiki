@@ -70,7 +70,7 @@ EA = PC + *(Base += Index) + Displacement
 ```
 or, in RR32X notation:
 ```
-EA = PC + [Base += Index] + Displacement
+EA = PC + M$[Base += Index] + Displacement
 ```
 There are 32 legal combinations available for programmers to pick from. To keep each entry short, please observe the following shorthand:
 ```
@@ -154,75 +154,75 @@ CAL M$[R01 += R02 + 1234] ; 0x200001C2 000004D2
 ```
 M = 4
 
-8: [B]
+8: M$[B]
 ```asm
-LDM R00, M$[[R01]] ; 0x1C004101
-STJ M$[[R01]] ; 0x1E004101
-STM M$[[R01]], R00 ;0x1D004101
-CAL M$[[R01]] ; 0x20004101
+LDM R00, M$[M$[R01]] ; 0x1C004101
+STJ M$[M$[R01]] ; 0x1E004101
+STM M$[M$[R01]], R00 ;0x1D004101
+CAL M$[M$[R01]] ; 0x20004101
 ```
 M = 4
 
-9: [B + I]
+9: M$[B + I]
 ```asm
-LDM R03, M$[[R01 + R02]] ; 0x1C034102
-STJ M$[[R01 + R02]] ; 0x1E004102
-STM M$[[R01 + R02]], R00 ; 0x1D004102
-CAL M$[[R01 + R02]] ; 0x20004102
+LDM R03, M$[M$[R01 + R02]] ; 0x1C034102
+STJ M$[M$[R01 + R02]] ; 0x1E004102
+STM M$[M$[R01 + R02]], R00 ; 0x1D004102
+CAL M$[M$[R01 + R02]] ; 0x20004102
 ```
 M = 5
 
-10: [B + I] + D
+10: M$[B + I] + D
 ```asm
-LDM R00, M$[[R01 + R02] + 1234] ; 0x1C004142 000004D2
-STJ M$[[R01 + R02] + 1234] ; 0x1E004142 000004D2
-STM M$[[R01 + R02] + 1234], R03 ; 0x1D034142 000004D2
-CAL M$[[R01 + R02] + 1234] ; 0x20004142 000004D2
+LDM R00, M$[M$[R01 + R02] + 1234] ; 0x1C004142 000004D2
+STJ M$[M$[R01 + R02] + 1234] ; 0x1E004142 000004D2
+STM M$[M$[R01 + R02] + 1234], R03 ; 0x1D034142 000004D2
+CAL M$[M$[R01 + R02] + 1234] ; 0x20004142 000004D2
 ```
 
 M = 5
 
-11: [B] + D
+11: M$[B] + D
 ```asm
-LDM R00, M$[[R01] + 1234] ;0x1C004141 000004D2
-STJ M$[[R01] + 1234] ;0x1E004141 000004D2
-STM M$[[R01] + 1234], R00 ; 0x1D004141 000004D2
-CAL M$[[R01] + 1234] ; 0x20004141 000004D2
+LDM R00, M$[M$[R01] + 1234] ;0x1C004141 000004D2
+STJ M$[M$[R01] + 1234] ;0x1E004141 000004D2
+STM M$[M$[R01] + 1234], R00 ; 0x1D004141 000004D2
+CAL M$[M$[R01] + 1234] ; 0x20004141 000004D2
 ```
 M = 6
 
-12: [B += I]
+12: M$[B += I]
 ```asm
-LDM R00, M$[[R01 += R02]] ;0x1C004182
-STJ M$[[R01 += R02]] ; 0x1E004182
-STM M$[[R01 += R02]], R00 ; 0x1D004182
-CAL M$[[R01 += R02]] ; 0x1D004182
+LDM R00, M$[M$[R01 += R02]] ;0x1C004182
+STJ M$[M$[R01 += R02]] ; 0x1E004182
+STM M$[M$[R01 += R02]], R00 ; 0x1D004182
+CAL M$[M$[R01 += R02]] ; 0x1D004182
 ```
 M = 6
 
-13: [B += I] + D
+13: M$[B += I] + D
 ```asm
-LDM R00, M$[[R01 += R02] + 1234] ;0x1C004182 000004D2
-STJ M$[[R01 += R02] + 1234] ; 0x1E004182 000004D2
-STM M$[[R01 += R02] + 1234], R00 ; 0x1D004182 000004D2
-CAL M$[[R01 += R02] + 1234] ; 0x1D004182 000004D2
+LDM R00, M$[M$[R01 += R02] + 1234] ;0x1C004182 000004D2
+STJ M$[M$[R01 += R02] + 1234] ; 0x1E004182 000004D2
+STM M$[M$[R01 += R02] + 1234], R00 ; 0x1D004182 000004D2
+CAL M$[M$[R01 += R02] + 1234] ; 0x1D004182 000004D2
 ```
 M =7
-14: [B] += D
+14: M$[B] += D
 ```asm
-LDM R00, M$[[R01] += 1234] ; 0x1C0041C1 000004D2
-STJ M$[[R01] += 1234]; 0x1E0041C1 00004D2
-STM M$[[R01] += 1234], R00 ; 0x1D0041C1 00004D2
-CAL M$[[R01] += 1234] ; 0x200041C1 000004D2
+LDM R00, M$[M$[R01] += 1234] ; 0x1C0041C1 000004D2
+STJ M$[M$[R01] += 1234]; 0x1E0041C1 00004D2
+STM M$[M$[R01] += 1234], R00 ; 0x1D0041C1 00004D2
+CAL M$[M$[R01] += 1234] ; 0x200041C1 000004D2
 ```
 M = 7
 
-15: [B]+=I
+15: M$[B]+=I
 ```asm
-LDM R00, M$[[R01] += R02] ; 0x1C0041C2
-STJ M$[[R01] += R02]; 0x1E0041C2 00004D2
-STM M$[[R01] += R02], R00 ; 0x1D0041C1 00004D2
-CAL M$[[R01]+= R02] ; 0x200041C2 000004D2
+LDM R00, M$[M$[R01] += R02] ; 0x1C0041C2
+STJ M$[M$[R01] += R02]; 0x1E0041C2 00004D2
+STM M$[M$[R01] += R02], R00 ; 0x1D0041C1 00004D2
+CAL M$[M$[R01]+= R02] ; 0x200041C2 000004D2
 ```
 
 M = 8
@@ -301,77 +301,77 @@ CAL M$[PC + R01 += 1234]
 ```
 M = C
 
-24: P + [B]
+24: P + M$[B]
 ```asm
-LDM R00, M$[PC + [R01]]
-STJ M$[PC + [R01]]
-STM M$[PC + [R01]], R00
-CAL M$[PC + [R01]]
+LDM R00, M$[PC + M$[R01]]
+STJ M$[PC + M$[R01]]
+STM M$[PC + M$[R01]], R00
+CAL M$[PC + M$[R01]]
 ```
 M = C
 
-25: P + [B + I]
+25: P + M$[B + I]
 ```asm
-LDM R00, M$[PC + [R01 + R02]]
-STJ M$[PC + [R01 + R02]]
-STM M$[PC + [R01 + R02]], R00
-CAL M$[PC + [R01 + R02]]
+LDM R00, M$[PC + M$[R01 + R02]]
+STJ M$[PC + M$[R01 + R02]]
+STM M$[PC + M$[R01 + R02]], R00
+CAL M$[PC + M$[R01 + R02]]
 ```
 M = D
 
-26: P + [B + I] + D
+26: P + M$[B + I] + D
 ```asm
-LDM R00, M$[PC + [R01 + R02] + 1234]
-STJ M$[PC + [R01 + R02] + 1234]
-STM M$[PC + [R01 + R02] + 1234], R00
-CAL M$[PC + [R01 + R02] + 1234]
+LDM R00, M$[PC + M$[R01 + R02] + 1234]
+STJ M$[PC + M$[R01 + R02] + 1234]
+STM M$[PC + M$[R01 + R02] + 1234], R00
+CAL M$[PC + M$[R01 + R02] + 1234]
 ```
 
 M = D
 
-27: P + [B] + D
+27: P + M$[B] + D
 ```asm
-LDM R00, M$[PC + [R01] + 1234]
-STJ M$[PC + [R01] + 1234]
-STM M$[PC + [R01] + 1234], R00
-CAL M$[PC + [R01] + 1234]
+LDM R00, M$[PC + M$[R01] + 1234]
+STJ M$[PC + M$[R01] + 1234]
+STM M$[PC + M$[R01] + 1234], R00
+CAL M$[PC + M$[R01] + 1234]
 ```
 M = E
 
-28: P + [B += I]
+28: P + M$[B += I]
 ```asm
-LDM R00, M$[PC + [R01 += R02]]
-STJ M$[PC + [R01 += R02]]
-STM M$[PC + [R01 += R02]], R00
-CAL M$[PC + [R01 += R02]]
+LDM R00, M$[PC + M$[R01 += R02]]
+STJ M$[PC + M$[R01 += R02]]
+STM M$[PC + M$[R01 += R02]], R00
+CAL M$[PC + M$[R01 += R02]]
 ```
 M = E
 
-29: P += [B]
+29: P += M$[B]
 ```asm
-LDM R00, M$[PC += [R01]]
-STJ M$[PC += [R01]]
-STM M$[PC += [R01]], R00
-CAL M$[PC += [R01]]
+LDM R00, M$[PC += M$[R01]]
+STJ M$[PC += M$[R01]]
+STM M$[PC += M$[R01]], R00
+CAL M$[PC += M$[R01]]
 ``
 
 M = F
 
-30: P + [B += I] + D
+30: P + M$[B += I] + D
 ```asm
-LDM R00, M$[PC + [R01 += R02] + 1234]
-STJ M$[PC + [R01 += R02] + 1234]
-STM M$[PC + [R01 += R02] + 1234], R00
-CAL M$[PC + [R01 += R02] + 1234]
+LDM R00, M$[PC + M$[R01 += R02] + 1234]
+STJ M$[PC + M$[R01 += R02] + 1234]
+STM M$[PC + M$[R01 += R02] + 1234], R00
+CAL M$[PC + M$[R01 += R02] + 1234]
 ```
 
 M = F
-31: P + [B += D]
+31: P + M$[B += D]
 ```asm
-LDM R00, M$[PC + [R01 += 1234]]
-STJ M$[PC + [R01 += 1234]]
-STM M$[PC + [R01 += 1234]], R00
-CAL M$[PC + [R01 += R02]]
+LDM R00, M$[PC + M$[R01 += 1234]]
+STJ M$[PC + M$[R01 += 1234]]
+STM M$[PC + M$[R01 += 1234]], R00
+CAL M$[PC + M$[R01 += R02]]
 ```
 #### 4.3 SYSTEM B - The crazy stuff
 **RECOMMENDED USE: LOOKUPS **
@@ -389,27 +389,27 @@ HIGH 2 bits
 |-|--------|---------|--|---------------|
 |0 X| Reg | imm | PC | (Reg + Reg)(W32)|
 |1 X + Register| Reg + Reg | Imm + Reg | PC + Reg | (Reg + Reg)(H16) |
-|2 [X + Register]| [Reg + Reg] | [Imm + Reg] | [PC + Reg] | (Reg + Reg)(L16)|
-|3 [X] + Register| [Reg] + Reg | [Imm] + Reg | [PC] + Reg |(Reg + Reg) (W08)|
+|2 M$[X + Register]| M$[Reg + Reg] | M$[Imm + Reg] | M$[PC + Reg] | (Reg + Reg)(L16)|
+|3 M$[X] + Register| M$[Reg] + Reg | M$[Imm] + Reg | M$[PC] + Reg |(Reg + Reg) (W08)|
 
 
 Examples
 ```asm
 ; R01 = opcode
-LDM R02, M$[[PC] + R01]
+LDM R02, M$[M$[PC] + R01]
 STJ M$[PC + R02]
 JMP
 ;Equivalent: goto jumpTable[opcode]
-CAL N$[[PC] + R01] ; functionTable[index]();
+CAL M$[M$[PC] + R01] ; functionTable[index]();
 LDM R00, M$[(R01 + R02)(W08)] ; value = bytes[index];
-LDM R00, M$[[0x1000] + R01] ;value = table[index];
-LDM R00, M$[[PC + R01]]; target = *(relocationBase + offset)
+LDM R00, M$[M$[0x1000] + R01] ;value = table[index];
+LDM R00, M$[M$[PC + R01]]; target = *(relocationBase + offset)
 
 ```
 
-#### 4.4 EXTRA MODES
 
 
-#### 4.5 Memory Ordering and Visibility
+
+#### 4.4 Memory Ordering and Visibility
 FAILURE: should a load or store operation fail for some reason, RR32 does not define any response. Implementations may define a response.
 CPU/VU/DMA ordering: Arbitration is implementation defined, but completed stores must be visible to subsequent reads (Including instruction fetch)
