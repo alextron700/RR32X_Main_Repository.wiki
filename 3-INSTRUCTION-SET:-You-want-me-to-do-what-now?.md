@@ -307,7 +307,7 @@ FPU.F2I D, X
 Rounds towards zero, ignores NaN/Inf ( Leaves D unchanged). Will not work if value outside 32-bit signed integer range.
 Opcode 0x29
 #### 3.4 DMA Mk.2 Opcodes
-think of this thing as hardware memmove on steroids. Guarantees same logic as memmove. (But word-based instead of byte-based).
+think of this thing as hardware memcpy on steroids. 
 ADDRESS[i] = BASE + (i * STRIDE)
 
 SRCBANK
