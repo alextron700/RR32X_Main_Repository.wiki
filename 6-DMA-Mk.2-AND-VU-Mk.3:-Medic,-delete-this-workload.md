@@ -1,6 +1,6 @@
 #### 6.0 DMA Mk.2
 N.B: Both of these units are asynchronous. you can do other work while these do their thing, and have them both running at the same time.
- Guaranteed same logic as memmove. (But word-based instead of byte-based). 
+ Guaranteed same logic as memcpy. (But word-based instead of byte-based). 
  ADDRESS[i] = BASE + (i * STRIDE)
  Final Address: (BANK << 32) | ADDRESS.
  if count is initialized to zero, DMA completes immediately. 
