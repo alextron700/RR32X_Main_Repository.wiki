@@ -295,4 +295,380 @@ int validateMemoryExpression(const Instruction* instruction, const std::vector<T
 	return 0;
 }
 
+void handleBranch(std::vector<Token>& line, std::vector<unsigned char>& result, tokenType Type, int i, bool isSTJ, std::string Value)
+{
+	static int shortPointerCounter = 0;
+	static bool foundPC = false;
+	static bool foundImm = false;
+	static bool foundMemory = false;
+	static bool foundIndirection = false;
+	static bool isLabelReference = false;
+	static bool isShortPointer = false;
+	static int indexOfClosingBracket = 0;
+	static int indexOfImm = 0;
+	static int indexOfPlus = 0;
+	static std::vector<int> registerIndices = {};
+	static int mode = 0;
+	// we don't bother validating this ourselves because validateMemoryExpression() does it for us. 
+	if (Type == PC)
+	{
+		shortPointerCounter++;
+		foundPC = true;
+	}
+	if (Type == PLUS)
+	{
+		shortPointerCounter++;
+		indexOfPlus = i;
+	}
+	if (Type == MEMORY_ADDRESS)
+	{
+		foundMemory = true;
+	}
+	if (Type == OPEN_SQUARE_BRACKET)
+	{
+		foundIndirection = true;
+	}
+	if (Type == CLOSE_SQUARE_BRACKET && i < line.size() - 1)
+	{
+		indexOfClosingBracket = i;
+	}
+	if (Type == IMMEDIATE_DEC || Type == IMMEDIATE_HEX)
+	{
+		shortPointerCounter++;
+		foundImm = true;
+		indexOfImm = i;
+	}
+	if (Type == REGISTER)
+	{
+		registerIndices.push_back(i);
+	}
+	if (Type == LABEL_REFERENCE)
+	{
+		foundImm = true;
+		indexOfImm = i;
+		isLabelReference = true;
+	}
+	if (shortPointerCounter == 3)
+	{
+		mode = 0xC0; // short pointer PC + 1
+		isShortPointer = true;
+	}
+	else if (foundPC && !foundImm)
+	{
+		mode = 0x80; // PC PC
+	}
+	else if ((foundImm && !foundPC))
+	{
+		mode = 0x40; // immediate 0xAAAAA
+	}
+	if (registerIndices.size() == 0)
+	{
+		registerIndices.push_back(0);
+	}
+	if (foundMemory)
+	{
+		if (!foundIndirection)
+		{
+			mode |= 0x10; // Pointer, Indexed: M$[X + Rii]
+		}
+		else if (indexOfPlus < indexOfClosingBracket)
+		{
+			mode |= 0x20; // Indirect Indexed: M$[[X] + Rii]
+		}
+		else if (indexOfPlus > indexOfClosingBracket)
+		{
+			mode |= 0x30; // Indexed Indirect: M$[[X + Rii]]
+		}
+	}
+	if (registerIndices.size() > 0)
+	{
+		int firstRegister = turnIntoBitpattern(line[registerIndices[0]]);
+		int valueToAddToBase = (firstRegister & 0x30) >> 4;
+		if (isSTJ)
+		{
+			result.push_back(static_cast<unsigned char>(0x1A + valueToAddToBase));
+		}
+		else {
+			result.push_back(static_cast<unsigned char>(0x1F + valueToAddToBase));
+		}
+		if ((mode & 0xC0) != 0xC0)
+		{
+			result.push_back(static_cast<unsigned char>(mode | (firstRegister & 0xF)));
+			if (registerIndices.size() > 1)
+			{
+				result.push_back(static_cast<unsigned char>(turnIntoBitpattern(line[registerIndices[1]]) & 0x3F));
+				result.push_back(static_cast<unsigned char>(0x00));
+			}
+			else
+			{
+				result.push_back(static_cast<unsigned char>(0x00));
+				result.push_back(static_cast<unsigned char>(0x00));
+			}
+		}
+		else {
+			if (isShortPointer && (foundImm && !isLabelReference))
+			{
+				int immediate = turnIntoBitpattern(line[indexOfImm]);
+				unsigned char immHi = (immediate & 0xFF00) >> 8;
+				unsigned char immLo = immediate & 0xFF;
+				result.push_back(immHi);
+				result.push_back(immLo);
+			}
+			else {
+				if (foundImm && !isLabelReference)
+				{
+					bytify(line,indexOfImm, result);
+
+				}if (foundImm && isLabelReference)
+				{
+					uint32_t address = symbolTable.at(Value) & 0xFFFFFFFF;
+					bytify(line, result, address);
+				}
+			}
+		}
+
+	}
+	if (resetStatics)
+	{
+		 shortPointerCounter = 0;
+		foundPC = false;
+	    foundImm = false;
+		foundMemory = false;
+	    foundIndirection = false;
+		 isLabelReference = false;
+		 isShortPointer = false;
+		 indexOfClosingBracket = 0;
+		 indexOfImm = 0;
+		 indexOfPlus = 0;
+		 registerIndices = {};
+		 mode = 0;
+	}
+}
+// encode a memory expression
+bool handleMemory(std::vector<Token>& line, std::vector<unsigned char>& result, tokenType Type, int i, bool isLDM, std::string Value)
+{
+	static int startingPoint = 0;
+	static bool foundMemStart = false;
+	static int bouncebackCounter = 0;
+	static bool isBounceback = false;
+	static Token DstReg = Token{};
+	static Token DstWidth = Token{};
+	static bool explicitWidth = false;
+	static bool hasRegister = false;
+	if (resetStatics)
+	{
+		startingPoint = 0;
+		foundMemStart = false;
+		bouncebackCounter = 0;
+		isBounceback = false;
+		DstReg = Token{};
+		DstWidth = Token{};
+		 explicitWidth = false;
+		 hasRegister = false;
+	}
+	if (!foundMemStart)
+	{
+		if (Type == MEMORY_ADDRESS)
+		{
+			foundMemStart = true;
+			startingPoint = i;
+		}
+		if (isLDM && Type == REGISTER)
+		{
+			DstReg = line[i];
+			hasRegister = true;
+		}
+		if (isLDM && Type == WIDTH_SPECIFIER)
+		{
+			DstWidth = line[i];
+			explicitWidth = true;
+		}
+
+
+	}
+	if (!explicitWidth && hasRegister)
+	{
+		DstWidth = Token{ WIDTH_SPECIFIER,"(W32)" };
+		explicitWidth = true;
+	}
+	else {
+		static int bouncebackRegister = 0;
+		if (Type == BOUNCEBACK_MODE || Type == OPEN_ROUND_BRACKET || Type == REGISTER || Type == CLOSE_ROUND_BRACKET ||Type == COLON)
+		{
+			bouncebackCounter++;
+		}
+		if (Type == REGISTER && bouncebackCounter == 3)
+		{
+			bouncebackRegister = turnIntoBitpattern(line[i]) & 0x3F;
+		}
+		if (bouncebackCounter == 5)
+		{
+			startingPoint += 5;
+			isBounceback = true;
+		}
+		static int mode = 0;
+		static int indexOfPlus = 0;
+		static int indexOfSquare = 0;
+		static bool hasSeenFirstRegister = false;
+		static bool hasSeenSecondRegister = false;
+		static bool isLabel = false;
+		static int indexOfImm = 0;
+		static std::vector<int> registerIndices;
+		if (resetStatics)
+		{
+			 mode = 0;
+			 indexOfPlus = 0;
+			 indexOfSquare = 0;
+			hasSeenFirstRegister = false;
+			hasSeenSecondRegister = false;
+			isLabel = false;
+		    indexOfImm = 0;
+			registerIndices = {};
+		}
+		if (i > startingPoint)
+		{
+			if (Type == REGISTER && !hasSeenSecondRegister && hasSeenFirstRegister)
+			{
+				hasSeenSecondRegister = true;
+				registerIndices.push_back(i);
+			}
+			if (Type == REGISTER && !hasSeenFirstRegister)
+			{
+				registerIndices.push_back(i);
+				hasSeenFirstRegister = true;
+			}
+
+			if (Type == PC)
+			{
+				mode = 0x8; //PC - indexed
+			}
+			static uint32_t encodedValue = 0;
+			static bool assigned = false;
+			if (Type == IMMEDIATE_HEX || Type == LABEL_REFERENCE || Type == IMMEDIATE_DEC)
+			{
+				if (!hasSeenFirstRegister)
+				{
+					mode = 0x4; // immediate
+				}
+				else {
+					mode = 0x7;
+				}
+				if (Type == IMMEDIATE_HEX || Type == IMMEDIATE_DEC)
+				{
+					encodedValue = turnIntoBitpattern(line[i]);
+					assigned = true;
+				}
+				indexOfImm = i;
+				if (Type == LABEL_REFERENCE)
+				{
+					isLabel = true;
+					if (defineTable.find(Value) != defineTable.end())
+					{
+						encodedValue = defineTable.at(Value);
+					}
+					if (symbolTable.find(Value) != symbolTable.end())
+					{
+						encodedValue = static_cast<uint32_t>(symbolTable.at(Value) & 0xFFFF'FFFF);
+					}
+					assigned = true;
+				}
+			}
+			if (Type == OPEN_SQUARE_BRACKET)
+			{
+				mode = 0xC; // indexed indirect
+			}
+			if (Type == CLOSE_SQUARE_BRACKET && i < line.size() - 1)
+			{
+				indexOfSquare = i;
+			}
+			if (Type == PLUS)
+			{
+				indexOfSquare = i;
+			}
+			if (indexOfSquare < indexOfPlus && mode == 0xC)
+			{
+				mode = 0xF; // indirect indexed
+			}
+			if (Type == EQUALS)
+			{
+				mode = 0x3;
+			}
+			if (Type == WIDTH_SPECIFIER && (mode & 3) == 0)
+			{
+				mode |= turnIntoBitpattern(line[i]);
+			}
+			int RegA = 0;
+			int RegB = 0;
+			if (hasSeenFirstRegister)
+			{
+				RegA = turnIntoBitpattern(line[registerIndices[0]]) & 0x3F;
+			}
+			if (hasSeenSecondRegister)
+			{
+				RegB = turnIntoBitpattern(line[registerIndices[1]]) & 0x3F;
+			}
+			int modeHi = (mode & 0xC) >> 2;
+			int modeLo = (mode & 0x3);
+			unsigned char op = 0;
+			if (i > line.size() - 2)
+			{
+				if (isBounceback)
+				{
+					if (isLDM)
+					{
+						op = 0x40;
+					}
+					else {
+						op = 0x80;
+					}
+					op |= bouncebackRegister;
+				}
+				else {
+					op = (isLDM) ? 0x18 : 0x19;
+				}
+				result.push_back(op);
+				int width = turnIntoBitpattern(DstWidth);
+				int reg = turnIntoBitpattern(DstReg);
+				width <<= 6;
+				reg |= width;
+
+				int finalMode = 0;
+				/*
+				desired bitpattern:
+				FEDCBA9876543210
+				MMBBBBBBAAIIIIII
+				*/
+				finalMode |= modeHi;
+				finalMode <<= 6;
+				finalMode |= RegA;
+				finalMode << 2;
+				finalMode |= modeLo;
+				finalMode << 6;
+				finalMode |= RegB;
+				if (!isLDM)
+				{
+					bytify(line, result, finalMode,true);
+					result.push_back(reg);
+					if (assigned)
+					{
+						bytify(line, result, encodedValue, false);
+					}
+					return false;
+				}
+				else {
+					result.push_back(reg);
+					bytify(line, result, finalMode,true);
+					if (assigned)
+					{
+						bytify(line, result, encodedValue, false);
+					}
+					return false;
+				}
+			}
+		}
+
+	}
+	return true; 
+}
+
 ```
