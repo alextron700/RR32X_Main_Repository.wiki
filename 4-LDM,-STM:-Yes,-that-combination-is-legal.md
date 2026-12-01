@@ -130,9 +130,9 @@ M = 2
 5: B += B ; the only case where a duplicate is allowed
 ```asm
 LDM R00, M$[R01 += R01] ;0x1C000181
-STJ M$[R01 += R02] ; 0x1E000182
-STM M$[R01 += R02], R00 ; 0x1D000182
-CAL M$[R01 += R02] ; 0x1D000182
+STJ M$[R01 += R01] ; 0x1E000182
+STM M$[R01 += R01], R00 ; 0x1D000182
+CAL M$[R01 += R01] ; 0x1D000182
 ```
 M = 3
 
