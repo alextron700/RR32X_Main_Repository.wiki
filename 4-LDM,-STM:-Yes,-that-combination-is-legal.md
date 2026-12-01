@@ -354,17 +354,8 @@ LDM R00, M$[PC += M$[R01]]
 STJ M$[PC += M$[R01]]
 STM M$[PC += M$[R01]], R00
 CAL M$[PC += M$[R01]]
-``
-
-M = F
-
-30: P + M$[B += I] + D
-```asm
-LDM R00, M$[PC + M$[R01 += R02] + 1234]
-STJ M$[PC + M$[R01 += R02] + 1234]
-STM M$[PC + M$[R01 += R02] + 1234], R00
-CAL M$[PC + M$[R01 += R02] + 1234]
 ```
+
 M = F
 
 30: P + M$[B += D]
