@@ -367,12 +367,22 @@ CAL M$[PC + M$[R01 += R02] + 1234]
 ```
 M = F
 
-31: P + M$[B += D]
+30: P + M$[B += D]
 ```asm
 LDM R00, M$[PC + M$[R01 += 1234]]
 STJ M$[PC + M$[R01 += 1234]]
 STM M$[PC + M$[R01 += 1234]], R00
-CAL M$[PC + M$[R01 += R02]]
+CAL M$[PC + M$[R01 += 1234]]
+```
+
+M = F
+
+31: P + M$[B += I] + D
+```asm
+LDM R00, M$[PC + M$[R01 += R02] + 1234]
+STJ M$[PC + M$[R01 += R02] + 1234]
+STM M$[PC + M$[R01 += R02] + 1234], R00
+CAL M$[PC + M$[R01 += R02] + 1234]
 ```
 #### 4.3 SYSTEM B - Crazy shit
 **RECOMMENDED USE: LOOKUPS **
