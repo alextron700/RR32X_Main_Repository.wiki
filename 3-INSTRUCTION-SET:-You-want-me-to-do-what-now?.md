@@ -6,7 +6,7 @@ whitespace is not meaningful to this
 #### 3.0 Basic Opcodes
 EAM.SET
 ```asm
-EAM.SET X
+DBR.SET X
 ```
 Sets the Data Bank Register. Takes the L16 portion of the given register. 
 opcode 0x00
@@ -412,11 +412,11 @@ VOP.GETGO D
 Tells us if the vector unit is actually working. Returns a bitfield. Least significant bit indicates status. 
 clear: Idle set: Busy. cleared when all elements are complete.
 Opcode 0x37
-#### 3.6 Important Extras 
+#### 3.6 Miscellaneous 
 
 EAM.GET 
 ```asm
-EAM.GET D
+DBR.GET D
 ```
 Returns the contents of the data EAM
 Opcode 0x38
