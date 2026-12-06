@@ -103,3 +103,53 @@ Pointer arithmetic is in WORDS. (use BYTESEL to extract individual bytes)
 
 Stack unwinding: runtime extension
 Note: No separate float registers. You can pack floats among their integer counterparts.
+
+
+WORKED EXAMPLE 
+```asm
+define a = 15
+define b = 12
+
+STJ Main
+JMP
+
+ArgumentTable:
+TABLE[0,0,0,0]
+ReturnTable:
+TABLE[0,0,0,0]
+
+CurrentBank:
+TABLE[0]
+Add:
+	EAM.SET R01
+	LDM R04, M$[R00 + 0]
+	LDM R05, M$[R00 + 1]
+	ADD R06, R04, R05
+	EAM.SET R02
+	STM M$[R03 + 0], R06
+	RET
+
+
+Main:
+;setup arguments
+	LDI R00, a
+	LDI R01, b
+	LDI R02, ArgumentTable
+	STM M$[R02 + 0], R00
+	STM M$[R02 + 1], R01
+	EAM.GET R00
+	STM M$[CurrentBank], R00
+
+;load pointers to argument and return tables.
+	EAM.SET ArgumentTable.
+	ADD R00, 0, ArgumentTable
+	EAM.GET R01
+
+	ADD R02, 0, ReturnTable
+	EAM.SET ReturnTable	
+	EAM.GET R03
+; actually call Add 
+	EAM.SET Add
+	CAL Add
+	LDM R00, M$[ReturnTable]
+```
