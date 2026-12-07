@@ -14,7 +14,9 @@ IVR.SET
 ```asm
 IVR.SET D, X 
 ```
-Sets the interrupt channel given by D to (DataEAM << 32) | X. 
+Sets an interrupt channel.
+Use D to select which channel
+The channel in question gets set to (DBR << 32) | X 
 opcode 0x01
 
 ADD
@@ -224,8 +226,8 @@ STJ
 ```asm
 STJ Target
 ```
-Calculates and stores a jump target, placing it into the jump register. Uses an alternate encoding template, used for certain calculation schemes.
-Does not, in itself, write to the PC. 
+Calculates and stores a jump target, placing it into the jump register. Uses an alternate encoding template.
+Does not branch by itself (Without certain address modes)
 opcode 0x1E
 
 Jxx
@@ -409,8 +411,8 @@ GETGO
 ```asm
 VOP.GETGO D
 ```
-Tells us if the vector unit is actually working. Returns a bitfield. Least significant bit indicates status. 
-clear: Idle set: Busy. cleared when all elements are complete.
+If Vector Unit is running, return 1. Otherwise, return 0.
+
 Opcode 0x37
 #### 3.6 Miscellaneous 
 
@@ -425,14 +427,16 @@ IVR.GET
 ```asm
 IVR.GET D,X
 ```
-Returns the base of the Xth interrupt channel into D
+Use X to select the channel.
+Returns the base component of the selected vector channel into D.
 Opcode 0x39
 
 IVR.GETBANK
 ```asm
 IVR.GETBANK D, X
 ```
-Returns the bank of the Xth interrupt channel into D
+Use X to select the channel.
+Returns the bank component of the selected vector channel into D.
 Opcode 0x3A
 
 BRK
