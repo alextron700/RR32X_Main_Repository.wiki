@@ -1,69 +1,415 @@
-<html>
-<body>
-<!--StartFragment--><!-- obsidian --><h4 data-heading="10.0 Purpose">10.0 Purpose</h4>
-<p>This is a suite of tests to ensure that an implementation behaves correctly. Each test should produce a simple pass/fail result. </p>
-<p>The order in which they are performed does not matter. <br>
+
+#### 10.0 Purpose
+This is a suite of tests to ensure that an implementation behaves correctly. Each test should produce a simple pass/fail result. </p>
+The order in which they are performed does not matter. <br>
 These Compliance tests will only cover the behavior specified above. Implementation-specific behavior is not covered.<br>
 N.B: For any instruction encoded in hex, to get the assembly counterpart, use sections 3, 4, 5.</p>
-<h4 data-heading="10.1 Testing parameters">10.1 Testing parameters</h4>
-<p>Each test will specify the relevant parts of the initial CPU state necessary for determining the result expected. Irrelevant state should be omitted. Any state not specified in a test must not affect the result. Tests shall be fully self-contained. </p>
-<h4 data-heading="10.2 Test format">10.2 Test format</h4>
-<p>Each test must specify the following where relevant:</p>
-<ul>
-<li>Test ID: A unique Identifier for the test</li>
-<li>Initial State: Relevant initial state for the CPU, memory, and device state. </li>
-<li>Test instructions: How to perform it, and the test sequence itself. </li>
-<li>Expected results: the final state expected at the end of a test, including registers, memory, and other.</li>
-<li>Pass condition: What must be true for the test to pass. </li>
-</ul>
-<h4 data-heading="10.3 Categories of test">10.3 Categories of test</h4>
-<p>A purely organizational category of test. Here they are:</p>
-<ul>
-<li>Instruction Encoding</li>
-<li>Integer Arithmetic and Logic</li>
-<li>Floating point operations</li>
-<li>Memory operations</li>
-<li>control flow</li>
-<li>Interrupts</li>
-<li>DMA</li>
-<li>Vector Unit</li>
-</ul>
-<h4 data-heading="10.4 Test Outcomes">10.4 Test Outcomes</h4>
-<p>Each test shall produce one of two results: <strong>pass</strong> or <strong>fail</strong>.</p>
-<p>A test passes when all specified expected results are met. A test fails when one or more specified expected results are not met.</p>
-<p>Tests shall not require a particular result for implementation-defined behavior unless that behavior is explicitly specified by the test.</p>
-<h4 data-heading="10.5 The actual tests">10.5 The actual tests</h4>
-<h5 data-heading="10.5.0 Instruction Encoding">10.5.0 Instruction Encoding</h5>
-<h6 data-heading="ENC-001: Basic Single-Word Instruction">ENC-001: Basic Single-Word Instruction</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>PC = 0x00000100</code> (word address)<br>
-</li>
-<li><code>R00 = 0x00000000</code><br>
-</li>
-<li><code>R01 = 0x00000000</code><br>
-</li>
-<li><code>R02 = 0x00000000</code><br>
-</li>
-</ul>
-<p><strong>Test Instruction</strong></p>
-<pre><code class="language-text">0x02020001
-</code></pre>
-<p><strong>Expected Decoding</strong></p>
+#### 10.1 Testing parameters
+Each test will specify the relevant parts of the initial CPU state necessary for determining the result expected. Irrelevant state should be omitted. Any state not specified in a test must not affect the result. Tests shall be fully self-contained.
+#### 10.2 Test format
+Each test must specify the following where relevant:
+
+Test ID: A unique Identifier for the test
+Initial State: Relevant initial state for the CPU, memory, and device state.
+Test Program: The sequence of instructions to execute, expressed in assembly
+Expected results: the final state expected at the end of a test, including registers, memory, and other.
+Pass condition: What must be true for the test to pass. 
+#### 10.3 Categories of test
+A purely organizational category of test. Here they are:
+
+Instruction Encoding
+Integer Arithmetic and Logic
+Floating point operations
+Memory operations
+control flow
+Interrupts
+DMA
+Vector Unit
+
+#### 10.4 Test Outcomes
+Each test shall produce one of two results: **pass** or **fail**
+A test passes when all specified expected results are met. A test fails when one or more specified expected results are not met.
+Tests shall not require a particular result for implementation-defined behavior unless that behavior is explicitly specified by the test.
+#### 10.5 The actual tests
+##### 10.5.0 Instruction Encoding
+
+
+###### ENC-001: Basic Single-Word Instruction
+Initial State
+
+
+`R00 = 0x00000005`
+
+`R01 = 0x00000005`
+
+`PC = 0x00000100`
+
+**Test Instruction**
+Word address | Machine Word
+---|---
+`0x00000100` | `0x02020001`
+
+
+Decoding
 
 Field | Expected value
 -- | --
-Opcode | 0x02 (ADD)
+Opcode | `0x02 (ADD)`
 Destination width | 00 (W32)
-Destination register | R02
+Destination register | `R02`
 Source X kind | 00 (W32)
-Source X register | R00
+Source X register | `R00`
 Source Y kind | 00 (W32)
-Source Y register | R01
+Source Y register | `R01`
 Instruction length | 1 word
 
 
-<h6 data-heading="INT-009: NOT">INT-009: NOT</h6>
+Expected Result:
+`PC == 0x00000101`
+`R02 == 0x0000000A`
+
+###### ENC-002: Immediate Source Y
+
+Initial State
+
+`PC = 0x00000100`
+
+`R00 = 0x00000005`
+
+Test Instructions
+Word address | Machine word
+-- | --
+`0x00000100` | `0x020200C0`
+0x00000101 | 0x00000005
+
+Expected Decoding
+Feild | Expected value 
+----|----
+Opcode |` 0x02 (ADD)`
+Destination| `R02(W32)`
+Source X| `R00(W32)`
+Source Y| `Imm32 (0x00000005)`
+Instruction Length| 2 words
+
+
+Expected Result 
+`R02 == 0x0000000A`
+
+`PC == 0x00000102`
+
+
+
+###### ENC-003: Two Immediate Sources
+Initial State
+`PC = 0x00000100`
+Test Instructions
+
+Word address | Machine word
+-- | --
+`0x00000100` | `0x0202C0C0`
+`0x00000101` | `0x00000002`
+`0x00000102` | `0x00000003`
+
+Expected Decoding
+Feild | Value
+-----|-----
+Opcode| `0x02 (ADD)`
+Destination| `R02(W32)`
+Source X| `Imm32 (0x00000002)`
+Source Y| `Imm32 (0x00000003)`
+Instruction length| 3 words
+
+
+Expected Result
+`R02 == 0x00000005`
+
+`PC == 0x00000103`
+
+
+###### ENC-004: W08 Destination Preserves Upper Bits
+
+Initial State
+`PC = 0x00000100`
+
+`R00 = 0x00000012`
+
+`R01 = 0x00000034`
+
+`R02 = 0xAABBCCDD`
+
+Test Instructions
+Word address | Machine word
+-- | --
+0x00000100 | 0x02820001
+
+Expected Decoding
+Field | Value
+----|----
+Opcode|` 0x02 (ADD) `
+Destination| `R02(W08)`
+Source X|` R00(W32)`
+Source Y|` R01(W32)`
+Instruction length|1 word
+
+Expected Result
+`R02 == 0xAABBCC46`
+
+`PC == 0x00000101`
+
+
+###### ENC-005: L16 Destination Preserves Upper Half
+`PC = 0x00000100`
+`R00 = 0x00001234`
+`R01 = 0x00005678`
+`R02 = 0xAABBCCDD`
+Test Instructions
+Word address | Machine word
+-- | --
+`0x00000100 `| `0x02420001`
+
+Expected Decoding
+Field | Value
+----|----
+Opcode| `0x02 (ADD)`
+Destination| `R02(L16)`
+Source X| `R00(W32)`
+Source Y| `R01(W32)`
+Instruction length| 1 word
+
+
+Expected Result
+`R02 == 0xAABB68AC`
+
+`PC == 0x00000101`
+
+###### ENC-006: W08 Source Reads Low Byte
+(NOTE: Because of BYTESEL, this is only the default) 
+
+Initial State
+`PC = 0x00000100`
+`R00 = 0x12345678`
+`R01 = 0x87654321`
+`R02 = 0x00000000`
+
+Test Instructions
+Word address | Machine word
+-- | --
+0x00000100 | 0x02028081
+
+Expected Decoding
+Field | Value
+----|----
+Opcode| `0x02 ADD`
+Destination| `R02(W32)`
+Source X| `R00(W08)`
+Source Y| `R01(W08)`
+Instruction length| 1 word
+
+Expected Result
+
+`R02 == 0x00000099`
+`PC == 0x00000101`
+
+
+#### ENC-007: L16 Sources Read Low Halfwords<
+Initial State
+`PC = 0x00000100`
+`R00 = 0x12345678`
+`R01 = 0x87654321`
+`R02 = 0x00000000`
+Test Instructions
+
+Word address | Machine word
+-- | --
+0x00000100 | 0x02024041
+
+Expected Decoding
+Field | Value
+----|----
+Opcode | `0x02 ADD`
+Destination| `R02(W32)`
+Source X| `R00(L16)`
+Source Y| `R01(L16)`
+Instruction length| 1 word
+
+Expected Result:
+
+`R02 == 0x00009999`
+`PC == 0x00000101`
+
+
+###### ENC-008 Immediate Source X and Ignored Register ID
+Initial State
+`PC = 0x00000100`
+
+`R01 = 0x00000005`
+
+`R02 = 0x00000000`
+
+Test Instructions
+Word address | Machine word
+-- | --
+0x00000100 | 0x0202FF01
+0x00000101 | 0x00000007
+
+Expected Decoding
+Field | Value
+----|----
+Opcode| `0x02 ADD`
+Destination | `R02(W32)`
+Source X | `Imm32 (0x00000007)`
+Source Y | `R01(W32)`
+Instruction length| 2 words
+
+The source X register-ID field is ignored when an immediate is signaled .
+
+Expected Result:
+`R02 == 0x0000000C`
+
+`PC == 0x00000102`
+
+###### ENC-009: Immediate Source Y and Ignored Register ID
+Initial State
+`PC = 0x00000100`
+`R00 = 0x00000005`
+`R02 = 0x00000000`
+Test Instructions
+Word address | Machine word
+-- | --
+0x00000100 | 0x020200FF
+0x00000101 | 0x00000007
+
+Expected Decoding
+Field | Value
+----|----
+Opcode| `0x02 ADD`
+Destination|`R02(H16)`
+Source X| `R00(W32)`
+Source Y| `R01(W32)`
+Instruction length| 1 word
+
+Expected Result
+
+`R02 == 0x68ACCCDD`
+
+
+10.5.1 Integer Arithmetic And Logic
+
+
+INT-001: ADD Unsigned Carry-Out
+Initial State
+- `R00 = 0xFFFFFFFF`
+- `R01 = 0x00000001`
+- `Carry = 0`
+```asm
+ADD R02, R00, R01
+```
+Expected Result
+- R02 = 0x00000000
+- Carry = 1
+
+
+INT-002: ADD Signed Overflow Without Carry
+Initial State
+- `R00 = 0x7FFFFFFF`
+- `R01 = 0x00000001`
+- `Carry = 0`
+```asm
+ADD R02, R00,R01
+```
+
+Expected Result
+- `R02 = 0x80000000`
+- `Carry = 0`
+
+INT-003: ADD.C Carry-In
+Initial State
+- `R00 = 0xFFFFFFFF`
+- `R01 = 0x00000001`
+- `Carry = 0`
+```asm
+ADD R03, R01, R00
+ADD.C R02, R02, 0
+```
+Expected Result
+- `R02 == 0x00000001`
+- `Carry == 0`
+
+
+INT-004: SUB Borrow
+Initial State
+- `R00 = 0x00000003`
+- `R01 = 0x00000005`
+- `Carry = 0`
+Instruction:
+```asm
+SUB R02, R00, R01
+```
+Expected Result
+- `R02 == -2`
+- `Carry == 1`
+
+
+INT-005: SUB.C Borrow
+Initial State
+- `R00 = 0x00000003`
+- `R01 = 0x00000005`
+- `Carry = 0`
+```asm 
+SUB R03, R00, R01
+SUB.C R02, R02, 0 
+``` 
+Expected Result
+- `R02 == -1`
+- `Carry = 0`
+
+
+INT-006: SUB.C No Borrow
+Initial State
+- `R00 = 0x00000003`
+- `R01 = 0x00000002`
+- `R02 = 0x00000006`
+- `Carry = 1`
+
+```asm
+SUB R03, R00, R01
+SUB.C R02, R02,0 
+```
+Expected Result
+- `R02 == 6`
+- `Carry == 0`
+
+###### INT-007: NEG Preserves Carry
+Initial State
+
+`R00 = 0x00000001`
+
+`Carry =1`
+
+Instruction:
+```asm
+NEG R00, R00
+``
+Expected Result
+`R02 = 0xFFFFFFFF`
+`Carry = 1`
+
+
+Bitwise Logic
+For INT-008 through INT-013, use these initial values:</span></p><ul><li><code dir="ltr">R00 = 0xF0F00F0F</code><span>\</span></li><li><code dir="ltr">R01 = 0x0FF00FF0</code><span>\</span></li></ul><div><div><div>
+Test | Instruction word | Expected R02
+-- | -- | --
+INT-008: AND | 0x06020001 | 0x00F00F00
+INT-009: NAND | 0x07020001 | 0xFF0FF0FF
+INT-010: OR | 0x08020001 | 0xFFF00FFF
+INT-011: NOR | 0x09020001 | 0x000FF000
+INT-012: XOR | 0x0A020001 | 0xFF0000FF
+INT-013: XNOR | 0x0B020001 | 0x00FFFF00
+
+</div></div></div><!--EndFragment-->
+</body>
+</html>
+##### INT-009: NOT
 <p><strong>Initial State</strong></p>
 <ul>
 <li><code>R00 = 0xF0F00F0F</code><br>
@@ -76,7 +422,7 @@ Instruction length | 1 word
 </li>
 </ul>
 <h6 data-heading="Shifts and Rotations">Shifts and Rotations</h6>
-<h6 data-heading="INT-010: SHL.C Carry-In and Carry-Out">INT-010: SHL.C Carry-In and Carry-Out</h6>
+<h6 data-heading="INT-002: SHL.C Carry-In and Carry-Out">INT-010: SHL.C Carry-In and Carry-Out</h6>
 <p><strong>Initial State</strong></p>
 <ul>
 <li><code>R00 = 0x80000001</code><br>
@@ -94,7 +440,7 @@ Instruction length | 1 word
 <li>Carry = <code>1</code><br>
 </li>
 </ul>
-<h6 data-heading="INT-011: SHR.A Sign Extension">INT-011: SHR.A Sign Extension</h6>
+<h6 data-heading="INT-003: SHR.A Sign Extension">INT-011: SHR.A Sign Extension</h6>
 <p><strong>Initial State</strong></p>
 <ul>
 <li><code>R00 = 0x80000000</code><br>
@@ -172,7 +518,7 @@ Instruction length | 1 word
 <li><code>R00 = 0x0000002A</code> (signed integer 42)<br>
 PC = <code>0x00000100</code></li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x25020000</code></p>
+<p><strong>Instruction:</strong> <code>0x23020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x42280000</code> (42.0f)<br>
@@ -186,7 +532,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R00 = 0xFFFFFFD6</code> (signed integer −42)<br>
 PC = <code>0x00000100</code></li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x25020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0xC2280000</code> (−42.0f)<br>
@@ -202,7 +548,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R01 = 0x40100000</code> (2.25f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x26020001</code></p>
+<p><strong>Instruction:</strong> <code>0x24020001</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x40700000</code> (3.75f)<br>
@@ -216,7 +562,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R01 = 0x3FC00000</code> (1.5f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x27020001</code></p>
+<p><strong>Instruction:</strong> <code>0x25020001</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x3F400000</code> (0.75f)<br>
@@ -230,7 +576,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R01 = 0x40000000</code> (2.0f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x28020001</code></p>
+<p><strong>Instruction:</strong> <code>0x26020001</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x40400000</code> (3.0f)<br>
@@ -244,7 +590,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R01 = 0x40000000</code> (2.0f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x29020001</code></p>
+<p><strong>Instruction:</strong> <code>0x27020001</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x3FC00000</code> (1.5f)<br>
@@ -260,7 +606,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R02 = 0x12345678</code><br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x29020001</code></p>
+<p><strong>Instruction:</strong> <code>0x27020001</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x12345678</code> (unchanged)<br>
@@ -272,7 +618,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R00 = 0x4079999A</code> (approximately 3.9f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x2A020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x00000003</code><br>
@@ -284,7 +630,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R00 = 0xC079999A</code> (approximately −3.9f)<br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x2A020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0xFFFFFFFD</code> (−3)<br>
@@ -298,7 +644,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R02 = 0x12345678</code><br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x2A020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x12345678</code> (unchanged)<br>
@@ -312,7 +658,7 @@ PC = <code>0x00000100</code></li>
 <li><code>R02 = 0x12345678</code><br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x2A020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x12345678</code> (unchanged)<br>
@@ -326,14 +672,14 @@ PC = <code>0x00000100</code></li>
 <li><code>R02 = 0x12345678</code><br>
 </li>
 </ul>
-<p><strong>Instruction:</strong> <code>0x2A020000</code></p>
+<p><strong>Instruction:</strong> <code>0x29020000</code></p>
 <p><strong>Expected Result</strong></p>
 <ul>
 <li><code>R02 = 0x12345678</code> (unchanged)</li>
 </ul>
 <h5 data-heading="10.5.3 Memory Operations">10.5.3 Memory Operations</h5>
 <h6 data-heading="MEM-001 — Register-Indirect Load">MEM-001 — Register-Indirect Load</h6>
-<p><strong>Instruction:</strong> <code>0x18000101</code></p>
+<p><strong>Instruction:</strong> <code>0x1C000101</code></p>
 <p><strong>Initial state</strong></p>
 <ul>
 <li><code>PC = 0x100</code><br>
@@ -355,7 +701,7 @@ PC = <code>0x00000100</code></li>
 </li>
 </ul>
 <h6 data-heading="MEM-002 — Register-Indexed Load">MEM-002 — Register-Indexed Load</h6>
-<p><strong>Instruction:</strong> <code>0x18000102</code></p>
+<p><strong>Instruction:</strong> <code>0x1C000102</code></p>
 <p><strong>Initial state</strong></p>
 <ul>
 <li><code>PC = 0x100</code><br>
@@ -381,7 +727,7 @@ PC = <code>0x00000100</code></li>
 <h6 data-heading="MEM-003 — Immediate-Address Store">MEM-003 — Immediate-Address Store</h6>
 <p><strong>Instruction words:</strong></p>
 <ul>
-<li>Base: <code>0x19400001</code><br>
+<li>Base: <code>0x1D410010</code><br>
 </li>
 <li>Immediate: <code>0x12345678</code><br>
 </li>
@@ -403,7 +749,7 @@ PC = <code>0x00000100</code></li>
 </li>
 </ul>
 <h6 data-heading="MEM-004 — PC-Indexed Load">MEM-004 — PC-Indexed Load</h6>
-<p><strong>Instruction:</strong> <code>0x180A8004</code></p>
+<p><strong>Instruction:</strong> <code>0x1C4A0024</code></p>
 <p><strong>Initial state</strong></p>
 <ul>
 <li><code>PC = 0x100</code><br>
@@ -427,7 +773,7 @@ PC = <code>0x00000100</code></li>
 </li>
 </ul>
 <h6 data-heading="MEM-005 — Indexed-Indirect Store">MEM-005 — Indexed-Indirect Store</h6>
-<p><strong>Instruction:</strong> <code>0x19C10203</code></p>
+<p><strong>Instruction:</strong> <code>0x1D432102</code></p>
 <p><strong>Initial state</strong></p>
 <ul>
 <li><code>PC = 0x100</code><br>
@@ -453,10 +799,13 @@ PC = <code>0x00000100</code></li>
 </li>
 </ul>
 <h6 data-heading="MEM-006 — L16 Store">MEM-006 — L16 Store</h6>
-<p><strong>Instruction:</strong> <code>0x19014100</code></p>
+<p><strong>Instruction:</strong> <code>0x1D003112</code></p>
 <p><strong>Initial state</strong></p>
 <ul>
 <li><code>PC = 0x100</code><br>
+</li> 
+<li><code>R02 = 0x0 </code><br>
+</li>
 </li>
 <li><code>R01 = 0x200</code><br>
 </li>
