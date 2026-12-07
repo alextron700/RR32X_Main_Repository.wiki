@@ -389,7 +389,7 @@ Initial State
 Instruction:
 ```asm
 NEG R00, R00
-``
+```
 Expected Result
 `R02 = 0xFFFFFFFF`
 `Carry = 1`
