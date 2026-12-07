@@ -4,7 +4,7 @@ General guidelines:
 Destination may be any register with any destination width (Abbreviated as D), Source X and Y (abbreviated as X and Y respectively) may be any register/width combination under source kinds.
 whitespace is not meaningful to this
 #### 3.0 Basic Opcodes
-EAM.SET
+DBR.SET
 ```asm
 DBR.SET X
 ```
@@ -414,7 +414,7 @@ clear: Idle set: Busy. cleared when all elements are complete.
 Opcode 0x37
 #### 3.6 Miscellaneous 
 
-EAM.GET 
+DBR.GET 
 ```asm
 DBR.GET D
 ```
