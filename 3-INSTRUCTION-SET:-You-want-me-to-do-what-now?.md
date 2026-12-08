@@ -476,5 +476,13 @@ BYTESEL X
 Changes the byte in a word (W08) refers to. By default, W08 is the least significant, at index 0. X is mod 4. Sets the byte selector register
 Opcode: 0x3F
 
+LEA 
+```
+LEA D, M$[Address]
+```
+Load Effective Address. Takes an address expression and returns the resulting extended pointer:
+The bank of the effective address goes into DBR, and the base into D. 
+Opcode 0x40
+
 #### 3.7 Unallocated opcodes
 Extensions are free to add additional opcodes. Unless that happens, the rest of the opcode space is unallocated 
