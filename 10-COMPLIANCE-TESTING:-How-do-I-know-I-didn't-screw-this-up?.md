@@ -35,7 +35,7 @@ Tests shall not require a particular result for implementation-defined behavior 
 
 
 ###### ENC-001: Basic Single-Word Instruction
-Initial State
+**Initial State**
 
 
 `R00 = 0x00000005`
@@ -70,7 +70,7 @@ Expected Result:
 
 ###### ENC-002: Immediate Source Y
 
-Initial State
+**Initial State**
 
 `PC = 0x00000100`
 
@@ -100,8 +100,10 @@ Expected Result
 
 
 ###### ENC-003: Two Immediate Sources
-Initial State
+**Initial State**
+
 `PC = 0x00000100`
+
 Test Instructions
 
 Word address | Machine word
@@ -128,7 +130,7 @@ Expected Result
 
 ###### ENC-004: W08 Destination Preserves Upper Bits
 
-Initial State
+**Initial State**
 `PC = 0x00000100`
 
 `R00 = 0x00000012`
@@ -158,10 +160,17 @@ Expected Result
 
 
 ###### ENC-005: L16 Destination Preserves Upper Half
+
+**Initial State**
+
 `PC = 0x00000100`
+
 `R00 = 0x00001234`
+
 `R01 = 0x00005678`
+
 `R02 = 0xAABBCCDD`
+
 Test Instructions
 Word address | Machine word
 -- | --
@@ -185,10 +194,14 @@ Expected Result
 ###### ENC-006: W08 Source Reads Low Byte
 (NOTE: Because of BYTESEL, this is only the default) 
 
-Initial State
+**Initial State**
+
 `PC = 0x00000100`
+
 `R00 = 0x12345678`
+
 `R01 = 0x87654321`
+
 `R02 = 0x00000000`
 
 Test Instructions
@@ -293,10 +306,10 @@ Expected Result
 `R02 == 0x68ACCCDD`
 
 
-10.5.1 Integer Arithmetic And Logic
+###### 10.5.1 Integer Arithmetic And Logic
 
 
-INT-001: ADD Unsigned Carry-Out
+###### INT-001: ADD Unsigned Carry-Out
 Initial State
 - `R00 = 0xFFFFFFFF`
 - `R01 = 0x00000001`
@@ -309,7 +322,7 @@ Expected Result
 - Carry = 1
 
 
-INT-002: ADD Signed Overflow Without Carry
+###### INT-002: ADD Signed Overflow Without Carry
 Initial State
 - `R00 = 0x7FFFFFFF`
 - `R01 = 0x00000001`
@@ -336,7 +349,7 @@ Expected Result
 - `Carry == 0`
 
 
-INT-004: SUB Borrow
+###### INT-004: SUB Borrow
 Initial State
 - `R00 = 0x00000003`
 - `R01 = 0x00000005`
@@ -350,7 +363,7 @@ Expected Result
 - `Carry == 1`
 
 
-INT-005: SUB.C Borrow
+###### INT-005: SUB.C Borrow
 Initial State
 - `R00 = 0x00000003`
 - `R01 = 0x00000005`
@@ -364,7 +377,7 @@ Expected Result
 - `Carry = 0`
 
 
-INT-006: SUB.C No Borrow
+###### INT-006: SUB.C No Borrow
 Initial State
 - `R00 = 0x00000003`
 - `R01 = 0x00000002`
@@ -396,489 +409,453 @@ Expected Result
 
 
 Bitwise Logic
-For INT-008 through INT-013, use these initial values:</span></p><ul><li><code dir="ltr">R00 = 0xF0F00F0F</code><span>\</span></li><li><code dir="ltr">R01 = 0x0FF00FF0</code><span>\</span></li></ul><div><div><div>
+For INT-008 through INT-013, use these initial values:
+`R00 = 0xF0F00F0F`
+`R01 = 0x0FF00FF0`
+
 Test | Instruction word | Expected R02
 -- | -- | --
-INT-008: AND | 0x06020001 | 0x00F00F00
-INT-009: NAND | 0x07020001 | 0xFF0FF0FF
-INT-010: OR | 0x08020001 | 0xFFF00FFF
-INT-011: NOR | 0x09020001 | 0x000FF000
-INT-012: XOR | 0x0A020001 | 0xFF0000FF
-INT-013: XNOR | 0x0B020001 | 0x00FFFF00
+INT-008: AND | `AND R02, R00, R01` | 0x00F00F00
+INT-009: NAND | `NAND R02, R00, R01` | 0xFF0FF0FF
+INT-010: OR |`OR R02, R00, R01` | 0xFFF00FFF
+INT-011: NOR | `NOR R02, R00, R01` | 0x000FF000
+INT-012: XOR | `XOR R02, R00, R01` | 0xFF0000FF
+INT-013: XNOR | `XNOR R02,R00, R01`  | 0x00FFFF00
 
-</div></div></div><!--EndFragment-->
-</body>
-</html>
 ##### INT-009: NOT
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0xF0F00F0F</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x0C020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x0F0FF0F0</code><br>
-</li>
-</ul>
-<h6 data-heading="Shifts and Rotations">Shifts and Rotations</h6>
-<h6 data-heading="INT-002: SHL.C Carry-In and Carry-Out">INT-010: SHL.C Carry-In and Carry-Out</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x80000001</code><br>
-</li>
-<li><code>R01 = 0x00000001</code><br>
-</li>
-<li>Carry = <code>1</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x0E020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x00000003</code><br>
-</li>
-<li>Carry = <code>1</code><br>
-</li>
-</ul>
-<h6 data-heading="INT-003: SHR.A Sign Extension">INT-011: SHR.A Sign Extension</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x80000000</code><br>
-</li>
-<li><code>R01 = 0x00000001</code><br>
-</li>
-<li>Carry = <code>1</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x11020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0xC0000000</code><br>
-</li>
-<li>Carry remains <code>1</code><br>
-</li>
-</ul>
-<h6 data-heading="Multiplication and Division">Multiplication and Division</h6>
-<h6 data-heading="INT-012: MULL High and Low Results">INT-012: MULL High and Low Results</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0xFFFFFFFF</code><br>
-</li>
-<li><code>R01 = 0x00000002</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x14020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0xFFFFFFFE</code><br>
-</li>
-<li>Multiply register = <code>0x00000001</code><br>
-</li>
-</ul>
-<h6 data-heading="INT-013: DIV Quotient and Remainder">INT-013: DIV Quotient and Remainder</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x00000011</code><br>
-</li>
-<li><code>R01 = 0x00000005</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x16020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x00000003</code><br>
-</li>
-<li>Divide register = <code>0x00000002</code><br>
-</li>
-</ul>
-<h6 data-heading="INT-014: DIV by Zero">INT-014: DIV by Zero</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x12345678</code><br>
-</li>
-<li><code>R01 = 0x00000000</code><br>
-</li>
-<li><code>R02 = 0xABCDEF01</code><br>
-</li>
-<li>Divide register = <code>0x87654321</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x16020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0xABCDEF01</code><br>
-</li>
-<li>Divide register = <code>0x87654321</code><br>
-</li>
-</ul>
-<h5 data-heading="10.5.2 Floating point operations">10.5.2 Floating point operations</h5>
-<h6 data-heading="FPU-001: I2F Positive Integer">FPU-001: I2F Positive Integer</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x0000002A</code> (signed integer 42)<br>
-PC = <code>0x00000100</code></li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x23020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x42280000</code> (42.0f)<br>
-</li>
-<li><code>PC = 0x00000101</code><br>
-</li>
-</ul>
-<h6 data-heading="FPU-002: I2F Negative Integer">FPU-002: I2F Negative Integer</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0xFFFFFFD6</code> (signed integer −42)<br>
-PC = <code>0x00000100</code></li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0xC2280000</code> (−42.0f)<br>
-</li>
-<li><code>PC = 0x00000101</code><br>
-</li>
-</ul>
-<h6 data-heading="FPU-003: Addition">FPU-003: Addition</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x3FC00000</code> (1.5f)<br>
-</li>
-<li><code>R01 = 0x40100000</code> (2.25f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x24020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x40700000</code> (3.75f)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-004: Subtraction">FPU-004: Subtraction</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x40100000</code> (2.25f)<br>
-</li>
-<li><code>R01 = 0x3FC00000</code> (1.5f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x25020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x3F400000</code> (0.75f)<br>
-</li>
-</ul>
+`R00 = 0xF0F00F0F`
+<
+Instruction:
+```asm
+NOT R02, R00
+```
+Expected Result
+
+`R02 == 0x0F0FF0F0`
+
+
+Shifts and Rotations
+###### INT-010: SHL.C Carry-In and Carry-Out
+**Initial State**
+
+`R00 = 0x80000001`
+
+`R01 = 0x00000001`
+
+`Carry = `1`
+```asm
+SHL.C R02, R00, R01
+```
+Expected Result
+
+`R02 = 0x00000003`
+
+`Carry = 1`
+
+
+###### INT-011: SHR.A Sign Extension
+**Initial State**
+
+`R00 = 0x80000000`
+
+`R01 = 0x00000001`
+
+`Carry = 1`
+
+Instruction:
+```asm
+SHR.A R02, R00, R01
+```
+
+Expected Result
+
+R02 == 0xC0000000
+Carry is clear 
+Multiplication and Division
+###### INT-012: MULL and MULH</h6>
+**Initial State**
+
+`R00 = 0xFFFFFFFF`
+
+`R01 = 0x00000002`
+
+```asm
+MULL R02, R01, R00
+MULH R03
+```
+Expected result:
+`R02 == 0xFFFFFFFE`
+`R03 == 0x00000001`
+
+###### INT-013: DIV Quotient and Remainder
+Initial State:
+
+`R00 = 0x000000011`
+
+`R01 = 0x00000005`
+```asm
+DIV R02, R00, R01
+REM R03
+```
+Expected Result
+
+`R02 == 0x00000003`
+
+`R03 == 0x00000002`
+
+###### INT-014: DIV by Zero
+**Initial State**
+
+`R00 = 0x12345679`
+
+`R01 = 0x00000000`
+
+`R02 = 0xABCDEF01`
+
+`Divide register = 0x00000000`
+```asm
+DIV R03, R00, 2
+DIV R02, R00, R01
+REM R04
+```
+Expected result:
+
+`R02 == 0xABCDEF01`
+`Divide register == 0x00000001`
+
+##### 10.5.2 Floating point operations
+###### FPU-001: I2F Positive Integer</h6>
+**Initial State**
+
+`R00 = 0x0000002A`(signed integer 42)
+
+`PC = 0x00000100`
+
+```asm
+FPU.I2F R02, R00
+```
+Expected Result</strong></p>
+
+`R02 == 0x42280000` (42.0f)
+
+`PC == 0x00000101`
+
+###### FPU-002: I2F Negative Integer
+
+**Initial State**
+
+`R00 = 0xFFFFFFD6` (signed integer −42)
+`PC = 0x00000100`
+
+
+```asm
+FPU.I2F R02, R00
+```
+Expected Result
+
+`R02 == 0xC2280000` (−42.0f)
+`PC = 0x00000101`
+
+###### FPU-003: Addition</h6>
+**Initial State**
+
+`R00 = 0x3FC00000` (1.5f)
+`R01 = 0x40100000`(2.25f)
+
+```asm
+FPU.ADD R02, R00, R01
+```
+Expected Result
+
+`R02 = 0x40700000`(3.75f)
+###### FPU-004: Subtraction
+**Initial State**
+`R00 = 0x42480000`
+`R01 = 0x41C80000`
+
+```asm
+FPU.SUB R02, R01, R02
+```
+Expected Result:
+`R02 == 0x41C80000`
+
 <h6 data-heading="FPU-005: Multiplication">FPU-005: Multiplication</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x3FC00000</code> (1.5f)<br>
-</li>
-<li><code>R01 = 0x40000000</code> (2.0f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x26020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x40400000</code> (3.0f)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-006: Division">FPU-006: Division</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x40400000</code> (3.0f)<br>
-</li>
-<li><code>R01 = 0x40000000</code> (2.0f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x27020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x3FC00000</code> (1.5f)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-007: Division by Zero">FPU-007: Division by Zero</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x3F800000</code> (1.0f)<br>
-</li>
-<li><code>R01 = 0x00000000</code> (+0.0f)<br>
-</li>
-<li><code>R02 = 0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x27020001</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x12345678</code> (unchanged)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-008: F2I Truncates Positive Fraction">FPU-008: F2I Truncates Positive Fraction</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x4079999A</code> (approximately 3.9f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x00000003</code><br>
-</li>
-</ul>
-<h6 data-heading="FPU-009: F2I Truncates Negative Fraction">FPU-009: F2I Truncates Negative Fraction</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0xC079999A</code> (approximately −3.9f)<br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0xFFFFFFFD</code> (−3)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-010: F2I NaN Input">FPU-010: F2I NaN Input</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x7FC00000</code> (quiet NaN)<br>
-</li>
-<li><code>R02 = 0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x12345678</code> (unchanged)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-011: F2I Infinity Input">FPU-011: F2I Infinity Input</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x7F800000</code> (+infinity)<br>
-</li>
-<li><code>R02 = 0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x12345678</code> (unchanged)<br>
-</li>
-</ul>
-<h6 data-heading="FPU-012: F2I Out-of-Range Input">FPU-012: F2I Out-of-Range Input</h6>
-<p><strong>Initial State</strong></p>
-<ul>
-<li><code>R00 = 0x4F000000</code> (2147483648.0f, outside signed 32-bit range)<br>
-</li>
-<li><code>R02 = 0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Instruction:</strong> <code>0x29020000</code></p>
-<p><strong>Expected Result</strong></p>
-<ul>
-<li><code>R02 = 0x12345678</code> (unchanged)</li>
-</ul>
-<h5 data-heading="10.5.3 Memory Operations">10.5.3 Memory Operations</h5>
-<h6 data-heading="MEM-001 — Register-Indirect Load">MEM-001 — Register-Indirect Load</h6>
-<p><strong>Instruction:</strong> <code>0x1C000101</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R00 = 0x00000000</code><br>
-</li>
-<li><code>M[0x200] = 0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li><code>R00 = 0x12345678</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-<li>Memory is unchanged.<br>
-</li>
-</ul>
-<h6 data-heading="MEM-002 — Register-Indexed Load">MEM-002 — Register-Indexed Load</h6>
-<p><strong>Instruction:</strong> <code>0x1C000102</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R02 = 0x00000003</code><br>
-</li>
-<li><code>R00 = 0</code><br>
-</li>
-<li><code>M[0x203] = 0xA1B2C3D4</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>Effective address is <code>0x203</code>.<br>
-</li>
-<li><code>R00 = 0xA1B2C3D4</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-</ul>
-<h6 data-heading="MEM-003 — Immediate-Address Store">MEM-003 — Immediate-Address Store</h6>
-<p><strong>Instruction words:</strong></p>
-<ul>
-<li>Base: <code>0x1D410010</code><br>
-</li>
-<li>Immediate: <code>0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0xCAFEBABE</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li><code>M[0x12345678] = 0xCAFEBABE</code><br>
-</li>
-<li><code>PC = 0x102</code><br>
-</li>
-<li><code>R01</code> is unchanged.<br>
-</li>
-</ul>
-<h6 data-heading="MEM-004 — PC-Indexed Load">MEM-004 — PC-Indexed Load</h6>
-<p><strong>Instruction:</strong> <code>0x1C4A0024</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R04 = 0x00000003</code><br>
-</li>
-<li><code>R0A = 0</code><br>
-</li>
-<li><code>M[0x103] = 0x87654321</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>The PC-relative base is the address of the current instruction, <code>0x100</code>.<br>
-</li>
-<li>Effective address is <code>0x103</code>.<br>
-</li>
-<li><code>R0A = 0x87654321</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-</ul>
-<h6 data-heading="MEM-005 — Indexed-Indirect Store">MEM-005 — Indexed-Indirect Store</h6>
-<p><strong>Instruction:</strong> <code>0x1D432102</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R02 = 0x00000004</code><br>
-</li>
-<li><code>R03 = 0xDEADBEEF</code><br>
-</li>
-<li><code>M[0x204] = 0x300</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>First address: <code>EA1 = R01 + R02 = 0x204</code>.<br>
-</li>
-<li>Final address: <code>EA = M[0x204] = 0x300</code>.<br>
-</li>
-<li><code>M[0x300] = 0xDEADBEEF</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-</ul>
-<h6 data-heading="MEM-006 — L16 Store">MEM-006 — L16 Store</h6>
-<p><strong>Instruction:</strong> <code>0x1D003112</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li> 
-<li><code>R02 = 0x0 </code><br>
-</li>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R00 = 0x12345678</code><br>
-</li>
-<li><code>M[0x200] = 0xAABBCCDD</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>The operation uses the <code>L16</code> access mode, selecting the low 16 bits.<br>
-</li>
-<li><code>M[0x200] = 0xAABB5678</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-<li><code>R00</code> and <code>R01</code> are unchanged.</li>
-</ul>
-<h6 data-heading="MEM-007 — Super Update After Load">MEM-007 — Super Update After Load</h6>
-<p><strong>Instruction:</strong> <code>0x180001C2</code></p>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R02 = 0x00000003</code><br>
-</li>
-<li><code>R00 = 0</code><br>
-</li>
-<li><code>M[0x200] = 0x13579BDF</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>Effective address is the original <code>R01</code>, <code>0x200</code>.<br>
-</li>
-<li><code>R00 = 0x13579BDF</code><br>
-</li>
-<li><code>R01 = 0x203</code><br>
-</li>
-<li><code>PC = 0x101</code><br>
-</li>
-</ul>
-<h6 data-heading="MEM-008 — Immediate-Indexed Store">MEM-008 — Immediate-Indexed Store</h6>
-<p><strong>Instruction words:</strong></p>
-<ul>
-<li>Base: <code>0x1941C003</code><br>
-</li>
-<li>Immediate: <code>0x12345678</code><br>
-</li>
-</ul>
-<p><strong>Initial state</strong></p>
-<ul>
-<li><code>PC = 0x100</code><br>
-</li>
-<li><code>R01 = 0x200</code><br>
-</li>
-<li><code>R03 = 0xA5A5A5A5</code><br>
-</li>
-</ul>
-<p><strong>Expected result</strong></p>
-<ul>
-<li>Effective address is <code>R01 + sign_extend(0x12345678)</code> using 32-bit signed addition.<br>
-</li>
-<li>The word at that effective address becomes <code>0xA5A5A5A5</code>.<br>
-</li>
-<li><code>PC = 0x102</code><br>
-</li>
-<li><code>R01</code> and <code>R03</code> are unchanged.<br>
-</li>
-</ul>
-<h6 data-heading="MEM-009 — Store-to-Subsequent-Load Visibility">MEM-009 — Store-to-Subsequent-Load Visibility</h6>
+**Initial State**
+
+`R00 = 0x3FC00000`(1.5f)
+
+`R01 = 0x40000000`(2.0f)
+```asm
+FPU.MUL R02, R00, R01
+```
+Expected result:
+
+`R02 == 0x40400000` (3.0f)
+
+###### FPU-006: Division
+**Initial State**
+`R00 = 0x40400000`(3.0f)
+
+`R01 = 0x40000000`(2.0f)
+
+Instruction:
+```asm
+FPU.DIV R02, R00, R01
+```
+Expected Result
+
+
+`R02 == 0x3FC00000</code> (1.5f)<br>
+
+
+###### FPU-007: Division by Zero
+**Initial State**
+
+`R00 = 0x3F800000`(1.0f)
+
+`R01 = 0x00000000`(+0.0f)
+
+`R02 = 0x12345678`
+Instruction:
+```asm
+FPU.DIV R02, R00, R01
+```
+Expected Result
+`R02 = 0x12345678`(unchanged)
+
+
+###### FPU-008: F2I Truncates Positive Fraction</h6>
+**Initial State**
+
+`R00 = 0x4079999A`(approximately 3.9f)
+
+Instruction
+```asm
+F2I R02, R00
+```
+Expected Result
+
+`R02 = 0x00000003`
+
+###### FPU-009: F2I Truncates Negative Fraction
+**Initial State**
+`R00 = 0xC079999A`(approximately −3.9f)
+Instruction:
+```asm
+FPU.F2I R02, R00
+```
+Expected Result
+
+`R02 == 0xFFFFFFFD`(−3)
+
+###### FPU-010: F2I NaN Input
+**Initial State**
+`R00 = 0x7FC00000` (quiet NaN)
+`R02 = 0x12345678`
+
+Instruction:
+```asm
+FPU.F2I R02, R00
+```
+
+Expected Result
+
+`R02 == 0x12345678`(unchanged)
+
+
+<##### FPU-011: F2I Infinity Input
+**Initial State***
+
+`R00 = 0x7F800000` (+infinity)
+
+`R02 = 0x12345678`
+
+Instruction:
+```asm
+FPU.F2I R02, R00
+```
+Expected Result
+`R02 == 0x12345678` (unchanged)
+
+###### FPU-012: F2I Out-of-Range Input
+**Initial State**
+`R00 = 0x4F000000` (2147483648.0f, outside signed 32-bit range)
+`R02 = 0x12345678`
+
+Instruction:
+```asm
+FPU.F2I R02, R00
+```
+Expected Result
+
+`R02 == 0x12345678`(unchanged)
+
+###### 10.5.3 Memory Operations
+N.B: For these tests, we only care about the standard pointers. If standard pointers work, extended pointers also work.
+
+####### MEM-001 — Simple Register Load
+
+**Initial state**
+
+`R01 = 0x00000200`
+
+`R00 = 0x00000000`
+
+`M$[0x00000200] = 0x12345678`
+
+```asm
+LDM R00, M$[R01]
+```
+Expected result
+
+`R00 == 0x12345678`
+`M$[0x00000200] == 0x12345678`
+`
+
+###### MEM-002 — Register-Indexed Load
+**Initial state**
+
+`R01 = 0x00000200`
+`R02 = 0x00000003`
+`R00 = 0x00000000`
+`M$[0x00000203] = 0xA1B2C3D4`
+
+```asm
+LDM R00, M$[R01 + R02]
+```
+
+Expected result
+Effective Standard Pointer == `0x00000203`
+
+`R00 == 0xA1B2C3D4`
+
+`M$[0x00000203] == 0xA1B2C3D4`
+
+####### MEM-003 — Immediate-Address Store
+
+Initial state
+`R01 = 0xCAFEBABE`
+
+`M$[0x12345678] = 0x00000000`
+```asm
+STM M$[0x12345678], R01
+```
+Expected result
+
+`M$[0x12345678] == 0xCAFEBABE`
+
+`R01 == 0xCAFEBABE`
+
+###### MEM-004 — PC-Indexed Load
+
+**Initial state**
+
+`PC = 0x00000100`
+
+`R04 = 0x00000003`
+
+`R0A = 0x00000000`
+
+`M$[0x00000103] = 0x87654321`
+
+```asm
+LDM R0A, M$[PC + R04]
+```
+Expected result:
+
+Effective standard pointer == `0x00000103`
+`R0A == 0x87654321`
+`PC == 0x00000101`
+
+
+###### MEM-005 — Indexed-Indirect Store
+**Initial state**
+
+`R01 = 0x00000200`
+
+`R02 = 0x00000004`
+
+`R03 = 0xDEADBEEF`
+
+`M$[0x00000204] = 0x00000300`
+
+`M$[0x00000300] = 0x00000000`
+
+```asm
+STM M$[M$[R01 + R02]], R03
+```
+
+Expected result
+`Inner Effective Standard Pointer == 0x00000204`
+
+`Outer Effective Standard Pointer == 0x00000300`
+
+`M$[0x00000300] == 0xDEADBEEF`
+
+
+###### MEM-006 — L16 Store
+
+**Initial state**
+
+`PC = 0x00000100`
+
+`R02 = 0x00000000` 
+
+`R01 = 0x00000200`
+
+`R00 = 0x12345678`
+`M$[0x00000200] = 0xAABBCCDD`
+```asm
+STM M$[(R01 + R02)(L16)], R00
+```
+Expected result
+`M$[0x00000200] == 0xAABB5678`
+
+###### MEM-007 — Super Update Before Load
+Initial state
+
+`R01 = 0x00000200`
+
+`R02 = 0x00000003`
+
+`R00 = 0x00000000`
+
+`M$[0x00000203] = 0x13579BDF`
+
+```asm
+LDM R00, M$[R01 += R02]
+```
+Expected result
+
+`R00 == 0x13579BDF`
+
+`R01 == 0x00000203`
+
+
+###### MEM-008 — Immediate-Indexed Store</h6>
+
+
+
+
+**Initial state**
+
+`R01 = 0x00000200`
+
+`R03 = 0xA5A5A5A5`
+
+`M$[0x0000020F] = 0x00000000`
+```asm
+STM M$[R01 + 15], R03
+```
+Expected result
+
+`M$[0x0000020F] == 0xA5A5A5A5`
+
+`R01 == 0x00000200`
+
+`R03 == 0xA5A5A5A5`
+
+###### MEM-009 — Store-to-Subsequent-Load Visibility
 <p><strong>Setup</strong></p>
 <ol>
 <li>Arrange for a CPU store to complete at address <code>0x200</code>, writing <code>0x11223344</code>.</li>
@@ -890,7 +867,7 @@ PC = <code>0x00000100</code></li>
 <li>The subsequent read observes <code>0x11223344</code>.<br>
 </li>
 </ul>
-<p>The test harness must establish the required ordering and verify the read result. It must not assume a particular arbitration policy or cache implementation.</p>
+
 <h6 data-heading="MEM-010 — Store-to-Subsequent-Instruction-Fetch Visibility">MEM-010 — Store-to-Subsequent-Instruction-Fetch Visibility</h6>
 <p><strong>Setup</strong></p>
 <ol>
