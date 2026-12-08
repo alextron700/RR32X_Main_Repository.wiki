@@ -477,7 +477,7 @@ Changes the byte in a word (W08) refers to. By default, W08 is the least signifi
 Opcode: 0x3F
 
 LEA 
-```
+```asm
 LEA D, M$[Address]
 ```
 Load Effective Address. Takes an address expression and returns the resulting extended pointer:
