@@ -15,8 +15,13 @@ S - Source Kind x 2 independent fields
 00 - (W32)
 01 - (L16)
 10 - (W08)
-11 - Imm32 - corresponding register ID ignored. Hint to the decoder to fetch the next word/s. Immediates are always full 32-bit values
+11 -Special
+If corresponding register is not R3F, case 11 is H16. Else, IMM32. R3F is the only register who cannot be a source using the H16 width specifier.
 first imm32 is srcX followed by srcY, except if only srcY is an immediate, in which case srcY is first.
+0xC0 == R00(H16)
+0xC1 == R01(H16)
+...
+0xFF == Imm32
 X/Y: Source X/Y 
 followed by 0, 1 or 2 Imm32
 ```
