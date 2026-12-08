@@ -13,16 +13,23 @@ Register - Use a register to set the bank
 Bounceback - go to a given bank, do one memory operation, then return.
 Immediate and Register use a separate EAM.SET
 ```asm
-EAM.SET 0x1234 ; immediate bank mode
-EAM.SET R00 ; register bank mode
+DBR.SET 0x1234 ; immediate bank mode
+DBR.SET R00 ; register bank mode
 ```
 The Bounceback mode is the only case in the entire ISA where orthogonality doesn't work. Nowhere else are you restricted to a single register (R00).
-Bounceback takes R00, using it as a bank number
-**For load and store, the bank register is the Data EAM. For STJ and CAL, it's the code bank**
+The trick of bounceback it to temporarily make R00 into a "Far Bank Register", and that "far bank register temporarily overrides CBR/DBR.
 ```asm
-LDM R00 M$[BB(R00):(R01 + R02)(W32)]; 0x1C000101, note the colon between BB(R00) and (R01). That separates a bank mode from the base mode.
-LDM R00 M$[BB(R00):(R01 + R02)(W32)]; 0x1C000101
-STM M$[BB(R00):(R01 + R02)(W32)] R00; 0x1C010100
+; move your target bank into R00
+LDI R00, newBank
+MOV R00, R01
+STM M$[FBR:(R01)], R02 ; now do the thing.
+```
+
+**For load and store, the bank register is DBR For STJ and CAL, it's CBR**
+```asm
+LDM R00 M$[FBR:(R01 + R02)(W32)]; 0x1C000101, note the colon between BB(R00) and (R01). That separates a bank mode from the base mode.
+LDM R00 M$[FBR:(R01 + R02)(W32)]; 0x1C000101
+STM M$[FBR:(R01 + R02)(W32)] R00; 0x1C010100
 LDM R00 M$[R01] ;a nothing-fancy address mode for comparison
 ```
 N.B: Bounceback will still restore bank, even if the access itself fails for some reason.
@@ -85,9 +92,9 @@ M = 0
 0: B
 ```asm
 LDM R00, M$[R01] ; 0x1C000101
-STJ R01 ; 0x1E000101
+STJ M$[R01] ; 0x1E000101
 STM M$[R01], R00 ;0x1D000101
-CAL R01 ; 0x20000101
+CAL M$[R01] ; 0x20000101
 ```
 M = 0
 
@@ -407,7 +414,12 @@ CAL M$[M$[PC] + R01] ; functionTable[index]();
 LDM R00, M$[(R01 + R02)(W08)] ; value = bytes[index];
 LDM R00, M$[M$[0x1000] + R01] ;value = table[index];
 LDM R00, M$[M$[PC + R01]]; target = *(relocationBase + offset)
-
+CAL PC 
+CAL 0x1234
+CAL R01
+STJ PC
+STJ 0x1234
+STJ R01
 ```
 
 
