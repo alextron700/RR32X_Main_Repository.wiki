@@ -155,7 +155,7 @@ MULL
 ```asm
 MULL D, X, Y
 ```
-Unsigned Integer Multiplies X and Y. Low 32 bits of result goes into D. High 32 bits goes into multiply register. Multiply register cannot be overwritten by other instructions.
+signed Integer Multiplies X and Y. Low 32 bits of result goes into D. High 32 bits goes into multiply register. Multiply register cannot be overwritten by other instructions.
 Opcode 0x14
 
 MULH
@@ -169,7 +169,7 @@ DIV
 ```asm
 DIV D, X, Y
 ```
-Unsigned Integer Divides X by Y. If Y is zero, This operation does nothing. 
+signed Integer Divides X by Y. If Y is zero, This operation does nothing. 
 Puts remainder in divide register. Divide Register cannot be overwritten by other instructions. Execution may be blocked until completion. Quotient goes into D.
 Opcode 0x16
 
@@ -483,6 +483,35 @@ LEA D, M$[Address]
 Load Effective Address. Takes an address expression and returns the resulting extended pointer:
 The bank of the effective address goes into DBR, and the base into D. 
 Opcode 0x40
+
+MULL.U 
+```asm
+MULL.U D, X, Y
+```
+Unsigned counterpart to MULL. 
+Opcode 0x41
+
+MULH.U
+```asm
+MULH.U D
+```
+Unsigned counterpart to MULH
+Opcode 0x42
+
+DIV.U
+```asm
+DIV.U D, X, Y
+```
+Unsigned counterpart of DIV 
+opcode 0x43
+
+REM.U
+```asm
+REM .U D
+```
+Unsigned counterpart to REM
+
+Unsigned counterpart to REM
 
 #### 3.7 Unallocated opcodes
 Extensions are free to add additional opcodes. Unless that happens, the rest of the opcode space is unallocated 
