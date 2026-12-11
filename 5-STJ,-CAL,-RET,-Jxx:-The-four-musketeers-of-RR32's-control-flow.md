@@ -7,6 +7,17 @@ Jxx is the conditional branch instruction
 They overload the second-most significant byte in their encoding
 `MIPFUGEL` - F = Float U = Unsigned G = Greater E = Equal L = Less M = Memory I = Increment P = Pre/Post
 
+The current system uses 0x00 to 0xFF for it's condition encoding. However, not the entirety of this space is in use. Of the 256 conditions available, 216 are in use. 
+
+The unused encodings are free for an implementer to use. 
+The unused encodings are:
+```asm
+UnusedCondEncodings:
+TABLE[ 0x20, 0x27, 0x28, 0x2F, 0x30, 0x37, 0x40, 0x47, 0x48, 0x4F, 0x50, 0x57, 0x60, 0x67, 0x68, 0x6F, 0x70, 0x70, 0x77, 0x80, 0x87, 0x88, 0x8F, 0xA0, 0xA7, 0xA8, 0xAF, 0xB0, 0xB7, 0xC0, 0xC7, 0xC8, 0xCF, 0xD0, 0xD7, 0xD8, 0xE0, 0xE7, 0xE8, 0xEF, 0xF0, 0xF7 ] 
+```
+
+
+
 The condition system is as follows:
 N.B: The encoding replaces the SECOND byte from the most significant. 
 ```asm
