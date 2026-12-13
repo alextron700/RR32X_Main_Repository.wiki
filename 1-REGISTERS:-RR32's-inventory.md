@@ -15,7 +15,7 @@ There are zero implicit roles among these sixty-four registers. By convention, p
 - Interrupt Vector Registers: Represents the address execution goes to should an interrupt occur. There are 64 total registers, selected using an instruction, which will be detailed later.
 - Multiply and divide registers: Holds secondary results from multiply and divide operations. (for multiply, the high bits of the product, and for divide, the remainder)
 - Accelerator registers: useful for controlling the accelerators, their exact usage and functionality will be detailed in their own section
-- Call stack mechanism: The mechanism by which subroutine return addresses are stored. Wraps on overflow and underflow. Minimum capacity: 256 entries, must act as a stack.  **MUST STORE FULL 64-bit EXTENDED POINTERS**. Cannot be viewed or edited like any old buffer. Must initialize empty. 
+- Call stack mechanism: The mechanism by which subroutine return addresses are stored. Minimum capacity: 256 entries, must act as a stack.  **MUST STORE FULL 64-bit EXTENDED POINTERS**. Cannot be viewed or edited like any old buffer. Must initialize empty. 
 If full and another call is made, refuse further calls. If a RET is performed with an empty stack, RET does nothing. 
 - byte selector register - which byte in a word W08 refers to. Is global. 2 bits ( 0 to 3). Not automatically modified by byte operations. Only cares about the two least significant bits of given operand. 
 #### 1.2 Address calculation and reset state
