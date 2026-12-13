@@ -512,6 +512,7 @@ REM.U D
 Unsigned counterpart to REM
 
 Unsigned counterpart to REM
+op code 0x44
 
 #### 3.7 Unallocated opcodes
 Extensions are free to add additional opcodes. Unless that happens, the rest of the opcode space is unallocated 
