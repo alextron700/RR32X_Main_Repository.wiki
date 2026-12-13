@@ -507,7 +507,7 @@ opcode 0x43
 
 REM.U
 ```asm
-REM .U D
+REM.U D
 ```
 Unsigned counterpart to REM
 
