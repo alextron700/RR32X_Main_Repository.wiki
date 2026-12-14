@@ -7,7 +7,6 @@ There are zero implicit roles among these sixty-four registers. By convention, p
 #### 1.1 SPECIAL PURPOSE REGISTERS:
 - PC - Also known as the program counter, this represents the word-addressed base within a bank the first word of the currently executing instruction is. Updates as the final step of any given instruction (32 bits)
 - Jump Register - often abbreviated as JR, this holds the full, banked address of a jump target should a branch condition evaluate true. (64 bits)
-- EAM - the extended addressing module, this is the collective designation of bank registers, serving as the upper bits of an extended address: 
 - Data Bank Register: Bank register for general pointer work, implicitly combined with pointers to form an extended pointer
 - Code Bank Register: Bank register for the program counter. Automatically combined with PC at instruction fetch to form an extended pointer. Will automatically increment if PC overflows. 32 bits. 
  Note that these two can refer to the same memory. 
