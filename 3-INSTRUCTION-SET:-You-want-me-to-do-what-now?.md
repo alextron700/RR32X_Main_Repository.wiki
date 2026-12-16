@@ -8,7 +8,7 @@ DBR.SET
 ```asm
 DBR.SET X
 ```
-Sets the Data Bank Register. Takes the L16 portion of the given register. 
+Sets the Data Bank Register. 
 opcode 0x00
 IVR.SET
 ```asm
