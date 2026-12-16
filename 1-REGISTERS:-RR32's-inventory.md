@@ -10,8 +10,8 @@ There are zero implicit roles among these sixty-four registers. By convention, p
 - Data Bank Register: Bank register for general pointer work, implicitly combined with pointers to form an extended pointer
 - Code Bank Register: Bank register for the program counter. Automatically combined with PC at instruction fetch to form an extended pointer. Will automatically increment if PC overflows. 32 bits. 
  Note that these two can refer to the same memory. 
-- Carry - Represents the carry of certain operations - only a handful of operations use this. 
-- Interrupt Vector Registers: Represents the address execution goes to should an interrupt occur. There are 64 total registers, selected using an instruction, which will be detailed later.
+- Carry - Represents the carry of certain operations - only a handful of operations use this. 1 bit
+- Interrupt Vector Registers: Represents the address execution goes to should an interrupt occur. There are 64 total registers, selected using an instruction, which will be detailed later. (64 bits each) 
 - Multiply and divide registers: Holds secondary results from multiply and divide operations. (for multiply, the high bits of the product, and for divide, the remainder)
 - Accelerator registers: useful for controlling the accelerators, their exact usage and functionality will be detailed in their own section
 - Call stack mechanism: The mechanism by which subroutine return addresses are stored. Minimum capacity: 256 entries, must act as a stack.  **MUST STORE FULL 64-bit EXTENDED POINTERS**. Cannot be viewed or edited like any old buffer. Must initialize empty. 
