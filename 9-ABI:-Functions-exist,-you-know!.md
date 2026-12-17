@@ -126,7 +126,7 @@ Add:
 	LDM R05, M$[R00 + 1]
 	ADD R06, R04, R05
 	DBR.SET R02
-	STM M$[R03 + 0], R06
+	STM R06, M$[R03 + 0]
 	RET
 
 
@@ -135,8 +135,8 @@ Main:
 	LDI R00, a
 	LDI R01, b
 	LDI R02, ArgumentTable
-	STM M$[R02 + 0], R00
-	STM M$[R02 + 1], R01
+	STM R00,M$[R02 + 0]
+	STM R01, M$[R02 + 1]
 	DBR.GET R00
 	STM M$[CurrentBank], R00
 
