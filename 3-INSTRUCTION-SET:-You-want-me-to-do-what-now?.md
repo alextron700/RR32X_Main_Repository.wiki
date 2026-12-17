@@ -217,7 +217,7 @@ opcode 0x1C
 
 STM
 ```asm
-STM M$[Address], Y
+STM D, M$[Address]
 ```
 Stores the given value at the given address. This also has a special case encoding for certain addressing modes. Also uses the same encoding system
 opcode 0x1D
