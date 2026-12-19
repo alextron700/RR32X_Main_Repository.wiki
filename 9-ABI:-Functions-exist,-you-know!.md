@@ -138,7 +138,7 @@ Main:
 	STM R00,M$[R02 + 0]
 	STM R01, M$[R02 + 1]
 	DBR.GET R00
-	STM M$[CurrentBank], R00
+	STM R00, M$[CurrentBank]
 
 ;load pointers to argument and return tables.
 	DBR.SET ArgumentTable.
