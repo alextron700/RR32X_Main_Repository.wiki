@@ -390,10 +390,10 @@ This system has 16 calculations to pick from. Under this system, duplicates are 
 
 M bits
 ```
----> LOW 2 bits
+---> HIGH 2 bits
 |
 |/
-HIGH 2 bits
+LOW 2 bits
 ```
 |X| 0 Register|1 Immediate|2 PC|3 width-specified|
 |-|--------|---------|--|---------------|
